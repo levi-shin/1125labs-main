@@ -3,171 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="마켓 팩터 소개 — 거시경제·빅테크 시세 수집과 AI 등락 원인 브리핑. 아침 체크리스트를 자동화하는 방법">
+    <meta name="description" content="마켓 팩터 — 거시경제·빅테크 시세 수집과 AI 등락 브리핑">
     <meta name="google-adsense-account" content="ca-pub-8514352833859910">
-    <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://1125labs.com/projects/market-factor.html">
-    <title>마켓 팩터 소개 · 1125 Labs</title>
+    <title>마켓 팩터 · 1125 Labs</title>
     <style>
-        :root {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --border-color: #334155;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --accent-color: #38bdf8;
-        }
-        * { box-sizing: border-box; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans KR', sans-serif;
-            background: var(--bg-color);
-            color: var(--text-main);
-            margin: 0;
-            padding: 40px 20px;
-            line-height: 1.8;
-            display: flex;
-            justify-content: center;
-        }
-        .container { max-width: 720px; width: 100%; }
-        a { color: var(--accent-color); }
-        .back { display: inline-block; margin-bottom: 24px; text-decoration: none; font-size: 0.92rem; }
-        h1 { font-size: 1.85rem; color: var(--accent-color); margin: 0 0 10px; letter-spacing: -0.02em; }
-        .meta { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 28px; }
-        h2 {
-            font-size: 1.15rem;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 8px;
-            margin: 32px 0 14px;
-        }
-        h3 { font-size: 1.02rem; color: #e2e8f0; margin: 22px 0 8px; }
-        p, li { color: var(--text-muted); word-break: keep-all; }
-        p { margin: 0 0 14px; }
-        ul, ol { padding-left: 1.2rem; margin: 0 0 16px; }
-        li { margin-bottom: 8px; }
-        .cta {
-            display: inline-block;
-            margin: 8px 0 0;
-            background: var(--accent-color);
-            color: #0f172a;
-            font-weight: 700;
-            text-decoration: none;
-            padding: 12px 18px;
-            border-radius: 8px;
-        }
-        .note {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 16px 18px;
-            margin: 20px 0;
-            font-size: 0.95rem;
-        }
-        footer {
-            margin-top: 48px;
-            padding-top: 20px;
-            border-top: 1px solid var(--border-color);
-            color: #64748b;
-            font-size: 0.88rem;
-        }
-        footer a { color: #94a3b8; margin-right: 12px; text-decoration: none; }
+        :root { --bg:#0f172a; --border:#334155; --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; }
+        * { box-sizing:border-box; }
+        body { margin:0; padding:40px 20px; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR',sans-serif; background:var(--bg); color:var(--text); line-height:1.8; display:flex; justify-content:center; }
+        .wrap { max-width:640px; width:100%; }
+        a { color:var(--accent); }
+        .back { display:inline-block; margin-bottom:20px; text-decoration:none; }
+        h1 { color:var(--accent); font-size:1.8rem; margin:0 0 8px; }
+        .meta { color:var(--muted); margin-bottom:20px; }
+        p { color:var(--muted); word-break:keep-all; }
+        .cta { display:inline-block; margin-top:8px; background:var(--accent); color:#0f172a; font-weight:700; text-decoration:none; padding:12px 18px; border-radius:8px; }
+        footer { margin-top:40px; padding-top:16px; border-top:1px solid var(--border); color:#64748b; font-size:0.88rem; }
+        footer a { color:#94a3b8; margin-right:12px; text-decoration:none; }
     </style>
 </head>
 <body>
-    <div class="container">
-        <a class="back" href="/">← 1125 Labs 홈</a>
+    <div class="wrap">
+        <a class="back" href="/">← 홈</a>
         <h1>마켓 팩터 (Market Factor)</h1>
-        <p class="meta">거시경제·빅테크 시세 수집 &amp; AI 등락 원인 브리핑 · 운영 중</p>
-
-        <p>
-            마켓 팩터는 매일 아침 환율·유가·금·주요 지수와 빅테크 종목 시세를 모아 두고,
-            항목별로 <strong>왜 움직였는지</strong>를 짧게 정리해 주는 개인용 자동화 대시보드입니다.
-            뉴스와 차트를 여러 탭에서 따로 열지 않아도,
-            “오늘 뭐가 얼마나 움직였고, 원인은 무엇인지”를 한 흐름으로 보게 만드는 것이 목표입니다.
-        </p>
-
-        <p>
-            <a class="cta" href="https://briefings.1125labs.com/" target="_blank" rel="noopener noreferrer">briefings.1125labs.com 열기 →</a>
-        </p>
-
-        <h2>무엇을 하나</h2>
-        <ul>
-            <li><strong>자동 수집</strong> — 거시 지표와 주요 종목 시세를 주기적으로 모아 기록</li>
-            <li><strong>AI 요약</strong> — 등락이 큰 항목에 대해 가능한 원인·맥락을 짧게 정리</li>
-            <li><strong>히스토리</strong> — 날짜별로 쌓인 기록을 다시 열어 볼 수 있음</li>
-            <li><strong>Slack 브리핑</strong> — 아침(필요 시 장마감)에 요약본을 메시지로 전달</li>
-        </ul>
-
-        <h2>하루 사용 흐름</h2>
-        <p>
-            전문 트레이딩 화면을 대체하는 서비스가 아닙니다.
-            아래처럼 <strong>매일 같은 체크리스트</strong>를 짧게 끝내는 용도에 가깝습니다.
-        </p>
-        <ol>
-            <li>아침(또는 알림이 온 시각)에 Slack/대시보드에서 전일·당일 주요 변동을 훑습니다.</li>
-            <li>등락이 큰 항목만 골라, AI가 정리한 원인 요약을 읽습니다.</li>
-            <li>더 깊게 볼 항목만 차트·뉴스 등 다른 도구로 이어갑니다.</li>
-            <li>나중에 “그날이 어땠지?”가 궁금하면 히스토리에서 같은 날짜를 다시 엽니다.</li>
-        </ol>
-
-        <h2>다루는 범위 / 다루지 않는 범위</h2>
-        <h3>다루는 것</h3>
-        <ul>
-            <li>환율, 유가, 금, 주요 지수처럼 아침에 자주 확인하는 거시 지표</li>
-            <li>관심 빅테크·대형주 시세와 큰 등락에 대한 짧은 맥락 요약</li>
-            <li>날짜별 기록과 알림으로 “다시 볼 것”만 남기는 운영</li>
-        </ul>
-        <h3>다루지 않는 것</h3>
-        <ul>
-            <li>매매 신호, 자동 주문, 수익률 보장 같은 투자 자문</li>
-            <li>모든 종목·모든 뉴스를 빠짐없이 수집하는 포털</li>
-            <li>실시간 호가창을 대체하는 HFT/프로 트레이딩 UI</li>
-        </ul>
-        <p>
-            AI 요약은 <strong>가능한 원인·맥락을 빠르게 훑는 보조</strong>이지,
-            사실 확인을 끝낸 최종 리포트가 아닙니다.
-            중요한 결정은 원문 뉴스·공식 자료·본인 기준의 추가 확인이 필요합니다.
-        </p>
-
-        <h2>누구를 위한가</h2>
-        <p>
-            매일 같은 화면을 여러 개 열어보는 사람,
-            특히 “관심 자산이 오늘 어떻게 움직였는지”만 빠르게 훑고 싶은 사람에게 맞습니다.
-            증권사 앱·차트 툴을 없애려는 것이 아니라,
-            그 전에 하는 <strong>아침 스캔</strong>을 짧게 만드는 도구입니다.
-        </p>
-
-        <h2>왜 만들었나</h2>
-        <p>
-            아침마다 환율·지수·개별 종목을 따로 확인하고,
-            관련 뉴스를 다시 검색하는 시간이 아쉬웠습니다.
-            그래서 수집 → 요약 → 알림을 한 파이프라인으로 묶었습니다.
-            1125 Labs의 다른 프로젝트와 마찬가지로,
-            내가 쓰는 워크플로를 먼저 만들고 공개 형태로 정리한 결과입니다.
-        </p>
-        <p>
-            자세한 “개인 도구를 공개하는 이유”는
-            <a href="/notes/personal-tools.html">노트 글</a>에서도 이어서 읽을 수 있습니다.
-        </p>
-
-        <div class="note">
-            이 페이지는 허브의 소개 글입니다. 차트·리포트·대시보드 본문은
-            <a href="https://briefings.1125labs.com/">briefings.1125labs.com</a>에서 이용하세요.
-        </div>
-
-        <h2>관련 링크</h2>
-        <ul>
-            <li><a href="https://briefings.1125labs.com/">마켓 팩터 대시보드</a></li>
-            <li><a href="/projects/diablo.html">디아블로 백서 소개</a></li>
-            <li><a href="/about.html">1125 Labs 소개</a></li>
-            <li><a href="/notes/content-and-ads.html">콘텐츠·광고 원칙</a></li>
-        </ul>
-
-        <footer>
-            <a href="/">홈</a>
-            <a href="/about.html">About</a>
-            <a href="/privacy.html">개인정보 처리방침</a>
-            <div style="margin-top:12px;">© 1125 Labs</div>
-        </footer>
+        <p class="meta">거시경제·빅테크 브리핑 · 운영 중</p>
+        <p>환율·지수·관심 종목을 모아 AI로 등락 원인을 짧게 정리하는 개인용 대시보드입니다.</p>
+        <p><a class="cta" href="https://briefings.1125labs.com/" target="_blank" rel="noopener noreferrer">briefings.1125labs.com 열기 →</a></p>
+        <footer><a href="/">홈</a><a href="/privacy.html">개인정보</a></footer>
     </div>
 </body>
 </html>

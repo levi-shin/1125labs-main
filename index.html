@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="1125 Labs — 직접 만들고 기록하는 개인 프로젝트 허브. 디아블로 백서, 마켓 팩터 등 운영 중·개발 중 프로젝트를 소개합니다.">
+    <meta name="description" content="1125 Labs — 필요한 것을 직접 만들고 기록하는 개인 프로젝트 허브">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://1125labs.com/">
     <meta property="og:title" content="1125 Labs">
@@ -499,169 +499,24 @@
 
         <nav class="site-nav" aria-label="주요 메뉴">
             <a href="/about.html">About</a>
-            <a href="/guides/">가이드</a>
-            <a href="/projects/diablo.html">디아블로 백서</a>
-            <a href="/projects/market-factor.html">마켓 팩터</a>
-            <a href="/projects/battery-check.html">배터리 체크</a>
-            <a href="/notes/personal-tools.html">노트</a>
             <a href="/privacy.html">개인정보</a>
         </nav>
 
-        <!-- Live services: readable without JS (AdSense / crawlers) -->
-        <section>
-            <h2 class="section-title">운영 중 서비스</h2>
-            <div class="featured-list">
-                <article class="featured-card">
-                    <span class="tag">운영 중</span>
-                    <h3>디아블로 백서</h3>
-                    <p>
-                        디아블로 II 레저렉션을 플레이하며 모은 실전 정보를 한곳에 정리한 백과사전입니다.
-                        보조 모니터에 띄워두고 사냥·세팅을 확인할 수 있도록 구성했습니다.
-                    </p>
-                    <ul>
-                        <li>직업별 종결 빌드와 페이퍼돌(장비 슬롯) 가이드</li>
-                        <li>룬어 족보, 유니크 요약, 육성·버스·TC85 사냥터 정리</li>
-                        <li>매찬(매직 파인드) 드랍 확률 계산기, 한국어/English 페이지</li>
-                    </ul>
-                    <a class="service-link" href="https://diablo.1125labs.com/" target="_blank" rel="noopener noreferrer">diablo.1125labs.com 방문 →</a>
-                    <div style="margin-top:10px;"><a href="/projects/diablo.html" style="color:#94a3b8;font-size:0.88rem;">허브에서 소개 글 읽기 →</a></div>
-                </article>
-                <article class="featured-card">
-                    <span class="tag">운영 중</span>
-                    <h3>마켓 팩터 (Market Factor)</h3>
-                    <p>
-                        환율·유가·금·지수와 주요 빅테크 시세를 매일 수집하고,
-                        AI로 등락 원인을 정리해 Slack 모닝 브리핑으로 보내는 개인용 자동화 대시보드입니다.
-                    </p>
-                    <a class="service-link" href="https://briefings.1125labs.com/" target="_blank" rel="noopener noreferrer">briefings.1125labs.com 방문 →</a>
-                    <div style="margin-top:10px;"><a href="/projects/market-factor.html" style="color:#94a3b8;font-size:0.88rem;">허브에서 소개 글 읽기 →</a></div>
-                </article>
-                <article class="featured-card">
-                    <span class="tag">운영 중</span>
-                    <h3>배터리 상태 체크</h3>
-                    <p>
-                        macOS에서 iPad 배터리 용량·사이클·상태를 한눈에 확인하는 도구입니다.
-                        설치용 .dmg를 받을 수 있습니다.
-                    </p>
-                    <a class="service-link" href="https://github.com/levi-shin/1125labs-main/releases/download/battery-v1.0/iPadBatteryInspector.dmg" target="_blank" rel="noopener noreferrer">iPadBatteryInspector.dmg 다운로드 →</a>
-                    <div style="margin-top:10px;"><a href="/projects/battery-check.html" style="color:#94a3b8;font-size:0.88rem;">허브에서 소개 글 읽기 →</a></div>
-                </article>
-            </div>
-        </section>
-
-        <!-- Projects Section -->
         <section>
             <h2 class="section-title">Projects</h2>
-
-            <!-- Status Tabs -->
             <div class="tab-group" id="tabGroup">
                 <button class="tab-btn active" onclick="filterProjects('all', this)">전체</button>
                 <button class="tab-btn" onclick="filterProjects('live', this)">운영 중</button>
                 <button class="tab-btn" onclick="filterProjects('ready', this)">출시 예정</button>
                 <button class="tab-btn" onclick="filterProjects('dead', this)">중단됨</button>
             </div>
-
-            <!-- Project Cards List -->
-            <div class="project-list" id="projectList">
-                <!-- JS로 프로젝트 데이터 렌더링 -->
-            </div>
+            <div class="project-list" id="projectList"></div>
         </section>
 
-        <!-- About Section -->
-        <section>
-            <h2 class="section-title">About 1125 Labs</h2>
-            <div class="text-block">
-                <p>1125 Labs는 회사가 아닙니다.</p>
-                <p>
-                    필요한 것을 직접 만들어보고,<br>
-                    궁금한 것을 실험하고,<br>
-                    만들면서 배운 것들을 기록하는 작은 공간입니다.
-                </p>
-                <p>
-                    이 사이트(<strong>1125labs.com</strong>)는 프로젝트 목록과 소개·노트를 모아 두는 <strong>허브</strong>입니다.
-                    각 서비스의 도구·데이터베이스는 <strong>서브도메인</strong>에서 따로 운영합니다.
-                    예를 들어 디아블로 공략·계산기는
-                    <a href="https://diablo.1125labs.com/" style="color:var(--accent-color)">diablo.1125labs.com</a>에서 제공합니다.
-                </p>
-                <p>
-                    허브에서는 링크만 모아 두지 않고,
-                    <a href="/about.html" style="color:var(--accent-color)">About</a>,
-                    프로젝트 소개,
-                    <a href="/notes/personal-tools.html" style="color:var(--accent-color)">작업 노트</a>처럼
-                    이 도메인에서 바로 읽을 수 있는 글을 함께 둡니다.
-                </p>
-                <p>
-                    완성된 프로젝트만 보여주기보다는<br>
-                    아직 만들어가는 중인 프로젝트와 그 과정도 함께 기록하려고 합니다.
-                </p>
-            </div>
-        </section>
-
-        <!-- Guides: hub-native long-form content -->
-        <section>
-            <h2 class="section-title">가이드</h2>
-            <div class="text-block">
-                <p>
-                    허브는 링크만 모아 두지 않습니다.
-                    각 프로젝트를 운영하며 정리한 <strong>사용·설계 가이드</strong>를 여기서 바로 읽을 수 있습니다.
-                </p>
-                <p style="margin-top:16px;">
-                    <a href="/guides/d2r-season-checklist.html" style="color:var(--accent-color);font-weight:600;">D2R 시즌 정보 정리 체크리스트</a><br>
-                    시즌 초·중반·종결로 나눠 다시 검색하지 않게 정보를 고정하는 방법.
-                </p>
-                <p style="margin-top:16px;">
-                    <a href="/guides/morning-briefing-pipeline.html" style="color:var(--accent-color);font-weight:600;">개인용 모닝 브리핑 파이프라인</a><br>
-                    수집·요약·알림·히스토리로 아침 체크리스트를 줄이는 설계.
-                </p>
-                <p style="margin-top:16px;">
-                    <a href="/guides/mac-battery-basics.html" style="color:var(--accent-color);font-weight:600;">맥 배터리 지표 읽는 법</a><br>
-                    용량·사이클·충전 패턴을 추세로 보는 기초.
-                </p>
-                <p style="margin-top:16px;">
-                    <a href="/guides/" style="color:#94a3b8;">가이드 목록 보기 →</a>
-                </p>
-            </div>
-        </section>
-
-        <!-- Notes: crawler-readable unique content on hub domain -->
-        <section>
-            <h2 class="section-title">노트</h2>
-            <div class="text-block">
-                <p>
-                    <a href="/notes/personal-tools.html" style="color:var(--accent-color);font-weight:600;">개인 도구를 공개하는 이유</a><br>
-                    필요한 것을 먼저 만들고, 쓰면서 고치고, 중단도 기록으로 남기는 이유.
-                </p>
-                <p style="margin-top:16px;">
-                    <a href="/notes/content-and-ads.html" style="color:var(--accent-color);font-weight:600;">콘텐츠·광고 운영 원칙</a><br>
-                    허브와 서비스의 역할, 얇은 페이지를 피하는 기준, 광고 배치 원칙.
-                </p>
-            </div>
-        </section>
-
-        <!-- What's next Section -->
-        <section>
-            <h2 class="section-title">What's next?</h2>
-            <div class="text-block">
-                <p>
-                    새로운 아이디어가 생기면 또 하나씩 만들어볼 예정입니다.<br>
-                    어쩌면 완성되지 않을 수도 있고, 생각보다 오래 걸릴 수도 있습니다.<br>
-                    그래도 일단 만들어봅니다.
-                </p>
-                <p class="quote">Build. Learn. Repeat.</p>
-            </div>
-        </section>
-
-        <!-- Footer -->
         <footer>
             <div>© 1125 Labs</div>
             <div style="margin-top:10px;">
                 <a href="/about.html">About</a>
-                <a href="/guides/">가이드</a>
-                <a href="/projects/diablo.html">디아블로 백서</a>
-                <a href="/projects/market-factor.html">마켓 팩터</a>
-                <a href="/projects/battery-check.html">배터리 체크</a>
-                <a href="/notes/personal-tools.html">노트</a>
-                <a href="/notes/content-and-ads.html">콘텐츠·광고</a>
                 <a href="/privacy.html">개인정보 처리방침</a>
             </div>
         </footer>
@@ -690,14 +545,8 @@
                 badgeText: '운영 중',
                 title: '디아블로 백서',
                 subtitle: 'Diablo II Resurrected Encyclopedia',
-                preview: '종결 빌드·룬어·유니크·육성·매찬 계산기까지 정리한 D2R 실전 백과사전',
-                desc: `디아블로 II 레저렉션을 플레이하며 모은 정보를 한곳에 정리한 실전 백과사전입니다.<br><br>
-                • <strong>종결 빌드</strong>: 직업별 페이퍼돌 세팅과 필터<br>
-                • <strong>아이템 DB</strong>: 룬어 족보, 유니크 요약, 신 파괴참·우버 관련 정리<br>
-                • <strong>시즌 초반</strong>: 육성 가이드, 버스, TC85 사냥터<br>
-                • <strong>도구</strong>: 매찬 대비 드랍 확률 계산기, 한국어/English<br><br>
-                광고는 콘텐츠가 있는 이 서비스(<code>diablo.1125labs.com</code>)에만 게재합니다.<br>
-                <a href="/projects/diablo.html" style="color:#38bdf8;">소개 글 읽기 →</a>`,
+                preview: 'D2R 종결 빌드·룬어·유니크·매찬 계산기',
+                desc: `디아블로 II 레저렉션 실전 정보를 한곳에 정리한 백과사전입니다.`,
                 url: 'https://diablo.1125labs.com',
                 linkText: '디아블로 백서 방문'
             },
@@ -707,10 +556,8 @@
                 badgeText: '운영 중',
                 title: '마켓 팩터 (Market Factor)',
                 subtitle: 'Collection & Big Tech Insights',
-                preview: '글로벌 거시경제(환율/유가/금/지수) 및 빅테크 시세 수집 & AI 등락 원인 심층 분석',
-                desc: `매일 아침 글로벌 거시경제(환율/유가/금/지수) 및 주요 빅테크 종목들의 시세 변동을 자동 수집하고, AI를 통해 항목별 구체적인 등락 원인을 심층 분석하여 기록하는 자동화 대시보드입니다.<br><br>
-                • <strong>핵심 기능</strong>: 매일 아침 Slack 모닝 브리핑 발송, 180일 히스토리 데이터 누적, 자산군별 인터랙티브 차트 및 AI 인과관계 리포트 뷰어 제공.<br>
-                <a href="/projects/market-factor.html" style="color:#38bdf8;">소개 글 읽기 →</a>`,
+                preview: '거시경제·빅테크 시세 수집과 AI 등락 브리핑',
+                desc: `환율·지수·관심 종목을 모아 AI로 등락 원인을 짧게 정리하는 개인용 대시보드입니다.`,
                 url: 'https://briefings.1125labs.com',
                 linkText: '대시보드 바로가기'
             },
@@ -720,9 +567,8 @@
                 badgeText: '운영 중',
                 title: '배터리 상태 체크',
                 subtitle: 'iPadBatteryInspector · macOS',
-                preview: 'iPad 배터리 상태 확인 — .dmg 다운로드 가능',
-                desc: `macOS에서 iPad 배터리 용량·사이클·상태 요약을 한눈에 보는 도구입니다.<br><br>
-                <a href="/projects/battery-check.html" style="color:#38bdf8;">소개 글 읽기 →</a>`,
+                preview: 'iPad 배터리 상태 확인 — .dmg 다운로드',
+                desc: `macOS에서 iPad 배터리 용량·사이클·상태를 한눈에 보는 도구입니다.`,
                 url: 'https://github.com/levi-shin/1125labs-main/releases/download/battery-v1.0/iPadBatteryInspector.dmg',
                 linkText: 'iPadBatteryInspector.dmg 다운로드'
             },
@@ -733,9 +579,7 @@
                 title: 'Booki — 독서 통장',
                 subtitle: 'Book Reading Tracker',
                 preview: '개발 완료 · 출시 예정 — 가족 독서 기록 앱',
-                desc: `책을 읽고 기록하는 과정을 하나씩 쌓아가는 독서 기록 서비스입니다.<br><br>
-                단순히 읽은 책의 목록을 저장하는 것이 아니라, 내가 어떤 책을 읽어왔고 무엇을 쌓아가고 있는지를 볼 수 있도록 만들고 있습니다.<br><br>
-                책 한 권을 읽을 때마다 독서 통장에 기록이 쌓이는 것처럼 읽은 시간과 책에 대한 기록이 차곡차곡 남는 서비스입니다.<br><br>
+                desc: `아이의 독서 기록을 가족 안에서 쌓아 가는 앱입니다.<br><br>
                 ✅ <strong>개발 완료 · 출시 예정입니다.</strong>`,
                 url: null
             },
@@ -745,12 +589,8 @@
                 badgeText: '중단됨',
                 title: 'FinTrack 💀',
                 subtitle: 'Personal Finance Tracking Project',
-                preview: '재무를 쉽게 관리해보려 했으나, 지속적 사용 이유의 중요성을 깨닫고 아카이빙된 프로젝트',
-                desc: `개인 재무를 쉽게 관리해보려고 시작했던 프로젝트입니다.<br><br>
-                <strong>• 프로젝트가 멈춘 이유</strong><br>
-                재무 앱은 단순히 기록을 쉽게 만드는 것만으로는 부족했습니다. 사용자가 계속 기록하게 만들려면 자동화가 필요했고, 자동화를 구현하려면 금융 데이터 연동이라는 훨씬 큰 장벽이 따라왔습니다.<br><br>
-                결국 앱을 만드는 기술적 문제보다 <em>'사용자가 계속 사용할 이유를 만드는 문제'</em>가 더 어려웠다는 값진 교훈을 남기고 개발을 중단했습니다.<br><br>
-                🪦 <strong>개발이 중단된 아카이브 프로젝트입니다.</strong>`,
+                preview: '개인 재무 기록 — 중단됨',
+                desc: `개인 재무 기록 프로젝트였으나, 지속 사용 이유를 만들기 어려워 개발을 중단했습니다.`,
                 url: null
             }
         ];
