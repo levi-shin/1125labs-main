@@ -558,6 +558,7 @@
             <div class="tab-group" id="tabGroup">
                 <button class="tab-btn active" onclick="filterProjects('all', this)">전체</button>
                 <button class="tab-btn" onclick="filterProjects('live', this)">운영 중</button>
+                <button class="tab-btn" onclick="filterProjects('ready', this)">출시 예정</button>
                 <button class="tab-btn" onclick="filterProjects('dev', this)">개발 중</button>
                 <button class="tab-btn" onclick="filterProjects('dead', this)">중단됨</button>
             </div>
@@ -729,6 +730,19 @@
                 linkText: 'iPadBatteryInspector.dmg 다운로드'
             },
             {
+                id: 'booki',
+                status: 'ready',
+                badgeText: '출시 예정',
+                title: 'Booki — 독서 통장',
+                subtitle: 'Book Reading Tracker',
+                preview: '개발 완료 · 출시 예정 — 가족 독서 기록 앱',
+                desc: `책을 읽고 기록하는 과정을 하나씩 쌓아가는 독서 기록 서비스입니다.<br><br>
+                단순히 읽은 책의 목록을 저장하는 것이 아니라, 내가 어떤 책을 읽어왔고 무엇을 쌓아가고 있는지를 볼 수 있도록 만들고 있습니다.<br><br>
+                책 한 권을 읽을 때마다 독서 통장에 기록이 쌓이는 것처럼 읽은 시간과 책에 대한 기록이 차곡차곡 남는 서비스입니다.<br><br>
+                ✅ <strong>개발 완료 · 출시 예정입니다.</strong>`,
+                url: null
+            },
+            {
                 id: 'jarvis',
                 status: 'dev',
                 badgeText: '개발 중',
@@ -739,19 +753,6 @@
                 일정·할 일·메모뿐 아니라 행동 패턴·맥락을 짧게 묻고, 운영 중인 1125 Labs 서비스와 연결되는 빠른 조회·알림을 목표로 합니다.<br><br>
                 🚧 <strong>현재 개발 진행 중입니다.</strong> 공개 URL은 아직 없습니다.<br>
                 <a href="/projects/jarvis.html" style="color:#38bdf8;">소개 글 읽기 →</a>`,
-                url: null
-            },
-            {
-                id: 'booki',
-                status: 'dev',
-                badgeText: '개발 중',
-                title: 'Booki — 독서 통장',
-                subtitle: 'Book Reading Tracker',
-                preview: '책을 읽고 기록하는 과정을 통장처럼 차곡차곡 쌓아가는 독서 기록 서비스',
-                desc: `책을 읽고 기록하는 과정을 하나씩 쌓아가는 독서 기록 서비스입니다.<br><br>
-                단순히 읽은 책의 목록을 저장하는 것이 아니라, 내가 어떤 책을 읽어왔고 무엇을 쌓아가고 있는지를 볼 수 있도록 만들고 있습니다.<br><br>
-                책 한 권을 읽을 때마다 독서 통장에 기록이 쌓이는 것처럼 읽은 시간과 책에 대한 기록이 차곡차곡 남는 서비스를 구축 중입니다.<br><br>
-                🚧 <strong>현재 개발 진행 중입니다.</strong>`,
                 url: null
             },
             {
