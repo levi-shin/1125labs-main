@@ -353,21 +353,26 @@ body {
 .progress button.is-on { background: var(--ink); height: 18px; }
 @media (max-width: 900px) {
   .stage { grid-template-columns: 1fr; }
+  /* Preview stays above copy while scrolling on phones */
   .preview-col {
+    order: -1;
     position: sticky;
     top: 56px;
     height: auto;
-    min-height: 280px;
-    padding: 10px 0 16px;
-    background: linear-gradient(#f5f5f7, rgba(245,245,247,0.75));
-    z-index: 5;
+    min-height: 300px;
+    padding: 12px 0 18px;
+    background: linear-gradient(#f5f5f7 70%, rgba(245,245,247,0.7));
+    z-index: 8;
   }
   .frame { width: min(360px, 92%); }
-  .frame.phone { width: min(240px, 58vw); }
-  .frame.watch { width: min(200px, 48vw); }
+  .frame.phone { width: min(200px, 52vw); }
+  .frame.watch { width: min(180px, 46vw); }
   .frame.mac-shot { width: min(360px, 94%); }
   .frame.mac-shot .frame-screen { aspect-ratio: 16 / 10; }
-  .scene { min-height: 68vh; }
+  .scene {
+    min-height: 58vh;
+    padding: 4vh 0;
+  }
   .progress { display: none; }
 }
 
