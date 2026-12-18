@@ -218,6 +218,39 @@
       padding: 7px 11px;
     }
     .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .store-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .store-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      text-decoration: none;
+      border: 1px solid rgba(0,0,0,0.08);
+      background: #fff;
+      color: var(--text);
+      min-height: 74px;
+      justify-content: center;
+    }
+    .store-btn strong { font-size: 0.98rem; letter-spacing: -0.02em; }
+    .store-btn span { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+    .store-btn.live {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .store-btn.live span { color: rgba(255,255,255,0.72); }
+    .store-btn.soon {
+      background: #f0f0f2;
+      color: #6e6e73;
+      pointer-events: none;
+    }
+    .store-btn.soon span { color: #86868b; }
     .btn {
       display: inline-flex;
       align-items: center;
@@ -300,7 +333,7 @@
       color: #fff;
       padding: 36px 32px;
       display: grid;
-      grid-template-columns: 1.2fr 1fr;
+      grid-template-columns: 1.1fr 1fr;
       gap: 20px;
       align-items: center;
     }
@@ -310,9 +343,72 @@
       letter-spacing: -0.03em;
     }
     .strip p { margin: 0; color: #a1a1a6; word-break: keep-all; }
-    .strip-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
-    .strip .btn-primary { background: #fff; color: #1d1d1f; }
-    .strip .btn-ghost { border-color: #424245; color: #fff; background: transparent; }
+    .strip-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .strip .store-btn.live {
+      background: #fff;
+      color: #1d1d1f;
+      border-color: #fff;
+    }
+    .strip .store-btn.live span { color: #6e6e73; }
+    .strip .store-btn.soon {
+      background: #2c2c2e;
+      color: #a1a1a6;
+      border-color: #3a3a3c;
+    }
+    .strip .store-btn.soon span { color: #86868b; }
+    .strip-note {
+      grid-column: 1 / -1;
+      margin-top: 4px;
+      font-size: 0.82rem;
+      color: #86868b;
+    }
+    .strip-note a { color: #d2d2d7; }
+
+    .video-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(0,0,0,0.55);
+    }
+    .video-modal.is-open { display: flex; }
+    .video-dialog {
+      position: relative;
+      width: min(360px, 92vw);
+      aspect-ratio: 9 / 16;
+      background: #000;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .video-dialog iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .video-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 2;
+      width: 36px;
+      height: 36px;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(29,29,31,0.72);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
 
     .progress {
       position: fixed;
@@ -338,7 +434,7 @@
       height: 18px;
     }
 
-    @media (max-width: 900px) {
+      @media (max-width: 900px) {
       .hero-stage, .stage, .strip-inner { grid-template-columns: 1fr; }
       .hero-phones { height: 260px; margin: 0 auto; width: min(360px, 100%); }
       .phone-col {
@@ -352,7 +448,7 @@
       .phone-shell { width: min(220px, 56vw); padding: 12px; }
       .scene { min-height: 70vh; }
       .progress { display: none; }
-      .strip-actions { justify-content: flex-start; }
+      .store-row, .strip-actions { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -485,9 +581,18 @@
           <div class="kicker">가족</div>
           <h2>이번 달,<br>얼마나 읽었지.</h2>
           <p>아이별로 흐름이 보인다.</p>
+          <div class="store-row">
+            <a class="store-btn live" href="https://apps.apple.com/kr/app/%EB%8F%85%EC%84%9C%ED%86%B5%EC%9E%A5-booki/id6827537371" target="_blank" rel="noopener">
+              <strong>iPhone</strong>
+              <span>App Store에서 받기</span>
+            </a>
+            <div class="store-btn soon" aria-disabled="true">
+              <strong>Android</strong>
+              <span>준비 중</span>
+            </div>
+          </div>
           <div class="cta-row">
-            <a class="btn btn-primary" href="https://apps.apple.com/kr/app/%EB%8F%85%EC%84%9C%ED%86%B5%EC%9E%A5-booki/id6827537371" target="_blank" rel="noopener">App Store에서 보기</a>
-            <a class="btn btn-ghost" href="https://youtube.com/shorts/0KZREH5sgho" target="_blank" rel="noopener">소개 영상</a>
+            <button type="button" class="btn btn-ghost" id="openVideoBtn">소개 영상</button>
           </div>
         </div>
       </section>
@@ -517,23 +622,69 @@
     <div class="strip-inner">
       <div>
         <h3>가족 독서, 지금 시작.</h3>
-        <p>개인정보 처리방침은 허브에 그대로 있습니다.</p>
+        <p>iPhone은 오늘부터. Android도 곧.</p>
       </div>
       <div class="strip-actions">
-        <a class="btn btn-primary" href="https://apps.apple.com/kr/app/%EB%8F%85%EC%84%9C%ED%86%B5%EC%9E%A5-booki/id6827537371" target="_blank" rel="noopener">받기</a>
-        <a class="btn btn-ghost" href="/privacy.html">개인정보</a>
+        <a class="store-btn live" href="https://apps.apple.com/kr/app/%EB%8F%85%EC%84%9C%ED%86%B5%EC%9E%A5-booki/id6827537371" target="_blank" rel="noopener">
+          <strong>iPhone</strong>
+          <span>App Store</span>
+        </a>
+        <div class="store-btn soon" aria-disabled="true">
+          <strong>Android</strong>
+          <span>준비 중</span>
+        </div>
+        <p class="strip-note"><a href="/privacy.html">개인정보 처리방침</a></p>
       </div>
     </div>
   </section>
 
   <nav class="progress" id="progress" aria-label="장면 이동"></nav>
 
+  <div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Booki 소개 영상" hidden>
+    <div class="video-dialog">
+      <button type="button" class="video-close" id="closeVideoBtn" aria-label="닫기">&times;</button>
+      <iframe
+        id="videoFrame"
+        title="Booki 소개 영상"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+        referrerpolicy="strict-origin-when-cross-origin"
+      ></iframe>
+    </div>
+  </div>
+
   <script>
     const scenes = [...document.querySelectorAll('.scene')];
     const images = [...document.querySelectorAll('#screen img')];
     const progress = document.getElementById('progress');
     const caption = document.getElementById('caption');
+    const videoModal = document.getElementById('videoModal');
+    const videoFrame = document.getElementById('videoFrame');
+    const VIDEO_SRC = 'https://www.youtube.com/embed/0KZREH5sgho?autoplay=1&rel=0&modestbranding=1';
     let active = -1;
+
+    function openVideo() {
+      videoFrame.src = VIDEO_SRC;
+      videoModal.hidden = false;
+      videoModal.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeVideo() {
+      videoModal.classList.remove('is-open');
+      videoModal.hidden = true;
+      videoFrame.src = '';
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('openVideoBtn').addEventListener('click', openVideo);
+    document.getElementById('closeVideoBtn').addEventListener('click', closeVideo);
+    videoModal.addEventListener('click', (e) => {
+      if (e.target === videoModal) closeVideo();
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && videoModal.classList.contains('is-open')) closeVideo();
+    });
 
     scenes.forEach((_, i) => {
       const b = document.createElement('button');
