@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Booki 스크롤 시안 · Apple-style</title>
+  <title>Booki 시안 · Light Neo</title>
   <style>
     :root {
-      --bg: #0b0f19;
-      --panel: #121826;
-      --line: #243044;
-      --text: #f5f7fb;
-      --muted: #9aa7bd;
-      --accent: #38bdf8;
-      --ok: #34d399;
+      --bg: #f5f5f7;
+      --card: #ffffff;
+      --line: #d2d2d7;
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --accent: #0071e3;
+      --ink: #1d1d1f;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -21,39 +21,76 @@
       background: var(--bg);
       color: var(--text);
       font-family: "SF Pro Display", "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif;
-      line-height: 1.55;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      padding: 14px 22px;
-      background: rgba(11, 15, 25, 0.86);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
+      gap: 16px;
+      padding: 12px 28px;
+      background: rgba(245, 245, 247, 0.82);
+      backdrop-filter: saturate(180%) blur(16px);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
     }
-    .topbar a { color: var(--muted); text-decoration: none; font-size: 0.92rem; }
-    .topbar strong { color: var(--accent); letter-spacing: -0.02em; }
-    .hint { color: var(--muted); font-size: 0.85rem; }
+    .topbar nav { display: flex; gap: 18px; align-items: center; }
+    .topbar a { color: var(--muted); text-decoration: none; font-size: 0.84rem; }
+    .topbar a:hover { color: var(--text); }
+    .brand { font-size: 0.84rem; font-weight: 600; color: var(--text); text-decoration: none; }
+    .pill {
+      background: var(--ink);
+      color: #fff;
+      border-radius: 980px;
+      padding: 7px 14px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .hero {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 72px 24px 36px;
+      text-align: center;
+    }
+    .eyebrow {
+      color: var(--muted);
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin: 0 0 10px;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2.6rem, 6vw, 4.4rem);
+      line-height: 1.08;
+      letter-spacing: -0.045em;
+      font-weight: 700;
+    }
+    .hero .sub {
+      margin: 18px auto 0;
+      max-width: 34rem;
+      color: var(--muted);
+      font-size: 1.15rem;
+      word-break: keep-all;
+    }
 
     .stage {
       display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
-      gap: 0;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
+      gap: 24px;
       max-width: 1120px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 24px 18vh;
     }
-
-    .copy-col { padding: 8vh 24px 20vh 0; }
+    .copy-col { padding-top: 4vh; }
     .phone-col {
       position: sticky;
-      top: 72px;
-      height: calc(100vh - 88px);
+      top: 78px;
+      height: calc(100vh - 100px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -61,13 +98,13 @@
     }
 
     .scene {
-      min-height: 88vh;
+      min-height: 86vh;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 8vh 0;
-      opacity: 0.28;
-      transform: translateY(10px);
+      padding: 10vh 8px;
+      opacity: 0.22;
+      transform: translateY(12px);
       transition: opacity 0.35s ease, transform 0.35s ease;
     }
     .scene.is-active {
@@ -75,80 +112,80 @@
       transform: none;
     }
     .kicker {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       color: var(--muted);
-      font-size: 0.78rem;
-      margin-bottom: 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 12px;
     }
     .scene h2 {
       margin: 0 0 14px;
-      font-size: clamp(1.8rem, 3.4vw, 2.7rem);
-      letter-spacing: -0.03em;
-      line-height: 1.18;
+      font-size: clamp(2rem, 4.2vw, 3.2rem);
+      letter-spacing: -0.04em;
+      line-height: 1.12;
+      font-weight: 700;
       color: var(--text);
-    }
-    .scene.is-active h2 { color: var(--accent); }
-    .scene p {
-      margin: 0;
-      max-width: 34rem;
-      color: var(--muted);
-      font-size: 1.05rem;
+      max-width: 11em;
       word-break: keep-all;
     }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .scene p {
+      margin: 0;
+      max-width: 22rem;
+      color: var(--muted);
+      font-size: 1.12rem;
+      word-break: keep-all;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 12px 16px;
-      border-radius: 999px;
+      padding: 12px 18px;
+      border-radius: 980px;
       text-decoration: none;
-      font-weight: 650;
+      font-weight: 600;
       font-size: 0.95rem;
     }
-    .btn-primary { background: var(--accent); color: #071018; }
+    .btn-primary { background: var(--ink); color: #fff; }
     .btn-ghost {
       border: 1px solid var(--line);
-      color: var(--text);
+      color: var(--accent);
       background: transparent;
     }
-    .term {
-      margin-top: 18px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      color: var(--muted);
-      font-size: 0.86rem;
-    }
-    .term span { color: var(--ok); }
 
+    .phone-shell {
+      width: min(300px, 70vw);
+      padding: 18px;
+      border-radius: 40px;
+      background: var(--card);
+      border: 1px solid rgba(0,0,0,0.06);
+    }
     .phone {
-      width: min(300px, 72vw);
+      width: 100%;
       aspect-ratio: 9 / 19.2;
-      border-radius: 36px;
-      border: 1px solid #3a465c;
-      background: #000;
-      padding: 10px;
+      border-radius: 34px;
+      background: #111;
+      padding: 9px;
       position: relative;
-      box-shadow: 0 0 0 1px rgba(255,255,255,0.04) inset;
     }
     .phone::before {
       content: "";
       position: absolute;
-      top: 12px;
+      top: 11px;
       left: 50%;
       transform: translateX(-50%);
-      width: 86px;
-      height: 18px;
+      width: 78px;
+      height: 16px;
       border-radius: 999px;
-      background: #111;
+      background: #1a1a1a;
       z-index: 3;
     }
     .screen {
       position: relative;
       width: 100%;
       height: 100%;
-      border-radius: 28px;
+      border-radius: 26px;
       overflow: hidden;
-      background: #111;
+      background: #eee;
     }
     .screen img {
       position: absolute;
@@ -161,117 +198,139 @@
       transition: opacity 0.45s ease;
     }
     .screen img.is-on { opacity: 1; }
+
     .progress {
       position: fixed;
-      right: 16px;
+      right: 18px;
       top: 50%;
       transform: translateY(-50%);
       display: flex;
       flex-direction: column;
       gap: 8px;
-      z-index: 15;
+      z-index: 20;
     }
     .progress button {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 99px;
       border: 0;
       padding: 0;
-      background: #334155;
+      background: #c7c7cc;
       cursor: pointer;
     }
-    .progress button.is-on { background: var(--accent); height: 18px; }
+    .progress button.is-on {
+      background: var(--ink);
+      height: 18px;
+    }
 
     @media (max-width: 860px) {
       .stage { grid-template-columns: 1fr; }
       .phone-col {
         position: sticky;
-        top: 58px;
+        top: 56px;
         height: auto;
-        padding: 12px 0 8px;
-        background: linear-gradient(to bottom, rgba(11,15,25,0.96), rgba(11,15,25,0.7));
+        padding: 10px 0;
+        background: linear-gradient(#f5f5f7, rgba(245,245,247,0.75));
         z-index: 5;
       }
-      .phone { width: min(220px, 58vw); }
-      .copy-col { padding: 0 0 12vh; }
-      .scene { min-height: 70vh; padding-top: 2vh; }
+      .phone-shell { width: min(220px, 56vw); padding: 12px; }
+      .scene { min-height: 68vh; }
       .progress { display: none; }
+      .hero { padding-top: 40px; }
     }
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <strong>1125 Labs · Booki 시안</strong>
-    <span class="hint">스크롤하면 글과 폰 화면이 같이 바뀝니다</span>
-    <a href="https://apps.apple.com/kr/app/%EB%8F%85%EC%84%9C%ED%86%B5%EC%9E%A5-booki/id6827537371" target="_blank" rel="noopener">App Store</a>
-  </div>
+  <header class="topbar">
+    <a class="brand" href="./home.html">1125 Labs</a>
+    <nav>
+      <a href="./home.html">Projects</a>
+      <a href="/privacy.html">개인정보</a>
+      <a class="pill" href="https://apps.apple.com/kr/app/%EB%8F%85%EC%84%9C%ED%86%B5%EC%9E%A5-booki/id6827537371" target="_blank" rel="noopener">받기</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">Booki</p>
+    <h1>아이의 독서가<br>쌓이는 방식.</h1>
+    <p class="sub">목록이 아니라 통장처럼. 가족 안에서만.</p>
+  </section>
 
   <div class="stage">
-    <div class="copy-col" id="copyCol">
+    <div class="copy-col">
       <section class="scene" data-scene="0">
-        <div class="kicker">01 · 아이 홈</div>
-        <h2>오늘 어떤 책을 읽을까</h2>
-        <p>레벨·연속 독서·지금 읽는 책이 한눈에. 스캔하고, 독후감 쓰고, 책장으로 갑니다.</p>
+        <div class="kicker">아이</div>
+        <h2>오늘,<br>무슨 책?</h2>
+        <p>열면 바로 읽기 시작.</p>
       </section>
+
       <section class="scene" data-scene="1">
-        <div class="kicker">02 · 내 책장</div>
-        <h2>읽은 책이 책장에 선다</h2>
-        <p>읽는 중과 다 읽은 책을 책꽂이처럼 쌓아 둡니다.</p>
+        <div class="kicker">책장</div>
+        <h2>읽은 책이<br>남는다.</h2>
+        <p>꽂아 두면 끝이 아니라, 쌓인 흔적.</p>
       </section>
+
       <section class="scene" data-scene="2">
-        <div class="kicker">03 · 책 이야기</div>
-        <h2>책 한 권의 이야기</h2>
-        <p>다 읽은 날, 별점, 한줄 독후감까지 그 책의 기록으로 남깁니다.</p>
+        <div class="kicker">한 권</div>
+        <h2>다 읽으면<br>이야기가 된다.</h2>
+        <p>언제 끝냈는지, 어땠는지.</p>
       </section>
+
       <section class="scene" data-scene="3">
-        <div class="kicker">04 · 뱃지</div>
-        <h2>읽으면 뱃지가 모인다</h2>
-        <p>첫 독서부터 권수 목표까지, 메달 컬렉션으로 성취가 보입니다.</p>
+        <div class="kicker">뱃지</div>
+        <h2>읽은 만큼<br>자랑해도 된다.</h2>
+        <p>첫 권부터, 차곡차곡.</p>
       </section>
+
       <section class="scene" data-scene="4">
-        <div class="kicker">05 · 상점</div>
-        <h2>포인트로 알 친구</h2>
-        <p>책을 다 읽으면 포인트가 쌓이고, 알 친구를 키울 수 있습니다.</p>
+        <div class="kicker">상점</div>
+        <h2>읽을수록<br>친구가 생긴다.</h2>
+        <p>다 읽으면 포인트. 그걸로 키우는 알 친구.</p>
       </section>
+
       <section class="scene" data-scene="5">
-        <div class="kicker">06 · 통계</div>
-        <h2>읽은 날이 숫자로</h2>
-        <p>다 읽은 권수, 쪽수, 연속 독서, 뱃지를 한 화면에서 확인합니다.</p>
+        <div class="kicker">통계</div>
+        <h2>숫자로 보는<br>성장.</h2>
+        <p>권수, 쪽수, 연속 독서.</p>
       </section>
+
       <section class="scene" data-scene="6">
-        <div class="kicker">07 · 독후감</div>
-        <h2>한마디를 남긴다</h2>
-        <p>읽은 책에 별점과 짧은 소감을 남겨 기록을 완성합니다.</p>
+        <div class="kicker">한마디</div>
+        <h2>짧게 남겨도<br>충분하다.</h2>
+        <p>별점과 한 줄. 그게 독후감.</p>
       </section>
+
       <section class="scene" data-scene="7">
-        <div class="kicker">08 · 부모 홈</div>
-        <h2>가족이 함께 본다</h2>
-        <p>가족 포인트와 아이별 레벨·연속 독서·지금 읽는 책을 부모 화면에서 봅니다.</p>
+        <div class="kicker">부모</div>
+        <h2>아이 둘,<br>한눈에.</h2>
+        <p>누가 뭘 읽는지 부모가 본다.</p>
       </section>
+
       <section class="scene" data-scene="8">
-        <div class="kicker">09 · 독서 통계</div>
-        <h2>아이별 독서 흐름</h2>
-        <p>이번 달·전체·연속·뱃지·월간 추이로 성장을 확인합니다.</p>
+        <div class="kicker">가족</div>
+        <h2>이번 달,<br>얼마나 읽었지.</h2>
+        <p>아이별로 흐름이 보인다.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://apps.apple.com/kr/app/%EB%8F%85%EC%84%9C%ED%86%B5%EC%9E%A5-booki/id6827537371" target="_blank" rel="noopener">App Store에서 보기</a>
           <a class="btn btn-ghost" href="https://youtube.com/shorts/0KZREH5sgho" target="_blank" rel="noopener">소개 영상</a>
         </div>
-        <div class="term"><span>$</span> open booki --store</div>
       </section>
     </div>
 
     <aside class="phone-col" aria-hidden="true">
-      <div class="phone">
-        <div class="screen" id="screen">
-          <img src="screens/01-home.jpg" alt="" data-i="0" class="is-on">
-          <img src="screens/02-bookshelf.jpg" alt="" data-i="1">
-          <img src="screens/03-book-story.jpg" alt="" data-i="2">
-          <img src="screens/04-badges.jpg" alt="" data-i="3">
-          <img src="screens/05-shop.jpg" alt="" data-i="4">
-          <img src="screens/06-stats-child.jpg" alt="" data-i="5">
-          <img src="screens/07-reviews.jpg" alt="" data-i="6">
-          <img src="screens/08-parent-home.jpg" alt="" data-i="7">
-          <img src="screens/09-stats-parent.jpg" alt="" data-i="8">
+      <div class="phone-shell">
+        <div class="phone">
+          <div class="screen" id="screen">
+            <img src="screens/01-home.jpg" alt="" data-i="0" class="is-on">
+            <img src="screens/02-bookshelf.jpg" alt="" data-i="1">
+            <img src="screens/03-book-story.jpg" alt="" data-i="2">
+            <img src="screens/04-badges.jpg" alt="" data-i="3">
+            <img src="screens/05-shop.jpg" alt="" data-i="4">
+            <img src="screens/06-stats-child.jpg" alt="" data-i="5">
+            <img src="screens/07-reviews.jpg" alt="" data-i="6">
+            <img src="screens/08-parent-home.jpg" alt="" data-i="7">
+            <img src="screens/09-stats-parent.jpg" alt="" data-i="8">
+          </div>
         </div>
       </div>
     </aside>
@@ -283,7 +342,7 @@
     const scenes = [...document.querySelectorAll('.scene')];
     const images = [...document.querySelectorAll('#screen img')];
     const progress = document.getElementById('progress');
-    let active = 0;
+    let active = -1;
 
     scenes.forEach((_, i) => {
       const b = document.createElement('button');
@@ -297,7 +356,7 @@
     const dots = [...progress.querySelectorAll('button')];
 
     function setActive(i) {
-      if (i === active && scenes[i].classList.contains('is-active')) return;
+      if (i === active) return;
       active = i;
       scenes.forEach((el, idx) => el.classList.toggle('is-active', idx === i));
       images.forEach((img, idx) => img.classList.toggle('is-on', idx === i));
@@ -309,10 +368,8 @@
         .filter(e => e.isIntersecting)
         .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
       if (!visible) return;
-      const i = Number(visible.target.getAttribute('data-scene'));
-      setActive(i);
+      setActive(Number(visible.target.getAttribute('data-scene')));
     }, {
-      root: null,
       threshold: [0.35, 0.55, 0.7],
       rootMargin: '-18% 0px -28% 0px'
     });
