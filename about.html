@@ -93,12 +93,16 @@
     }
     .principle {
       padding: 8px 4px 4px 0;
-      opacity: 0;
-      transform: translateY(12px);
-      animation: rise 0.7s ease forwards;
     }
-    .principle:nth-child(2) { animation-delay: 0.08s; }
-    .principle:nth-child(3) { animation-delay: 0.16s; }
+    @media (prefers-reduced-motion: no-preference) {
+      .principle {
+        opacity: 0;
+        transform: translateY(12px);
+        animation: rise 0.7s ease forwards;
+      }
+      .principle:nth-child(2) { animation-delay: 0.08s; }
+      .principle:nth-child(3) { animation-delay: 0.16s; }
+    }
     .principle .num {
       display: block;
       margin-bottom: 12px;
