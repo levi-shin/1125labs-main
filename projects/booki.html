@@ -487,16 +487,23 @@
         margin: 0 auto;
       }
       .hero-phones { height: 260px; margin: 0 auto; width: min(360px, 100%); }
+      /* Keep phone above scenes while scrolling — otherwise it sits at page bottom */
       .phone-col {
+        order: -1;
         position: sticky;
         top: 56px;
         height: auto;
-        padding: 10px 0;
-        background: linear-gradient(#f5f5f7, rgba(245,245,247,0.75));
-        z-index: 5;
+        min-height: 340px;
+        padding: 12px 0 18px;
+        background: linear-gradient(#f5f5f7 70%, rgba(245,245,247,0.7));
+        z-index: 8;
       }
-      .phone-shell { width: min(220px, 56vw); padding: 12px; }
-      .scene { min-height: 70vh; }
+      .phone-shell { width: min(200px, 52vw); padding: 10px; }
+      .scene {
+        min-height: 58vh;
+        padding: 4vh 0;
+      }
+      .scene-card { margin-top: 8px; }
       .progress { display: none; }
       .store-row { grid-template-columns: 1fr; }
     }
