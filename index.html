@@ -507,7 +507,6 @@
             <div class="tab-group" id="tabGroup">
                 <button class="tab-btn active" onclick="filterProjects('all', this)">전체</button>
                 <button class="tab-btn" onclick="filterProjects('live', this)">운영 중</button>
-                <button class="tab-btn" onclick="filterProjects('ready', this)">출시 예정</button>
                 <button class="tab-btn" onclick="filterProjects('dead', this)">중단됨</button>
             </div>
             <div class="project-list" id="projectList"></div>
@@ -574,14 +573,14 @@
             },
             {
                 id: 'booki',
-                status: 'ready',
-                badgeText: '출시 예정',
+                status: 'live',
+                badgeText: '운영 중',
                 title: 'Booki — 독서 통장',
                 subtitle: 'Book Reading Tracker',
-                preview: '개발 완료 · 출시 예정 — 가족 독서 기록 앱',
-                desc: `아이의 독서 기록을 가족 안에서 쌓아 가는 앱입니다.<br><br>
-                ✅ <strong>개발 완료 · 출시 예정입니다.</strong>`,
-                url: null
+                preview: '아이의 독서 기록을 가족 안에서 쌓아 가는 앱',
+                desc: `아이의 독서 기록을 가족 안에서 쌓아 가는 앱입니다.`,
+                url: 'https://apps.apple.com/kr/app/%EB%8F%85%EC%84%9C%ED%86%B5%EC%9E%A5-booki/id6827537371',
+                linkText: 'App Store에서 보기'
             },
             {
                 id: 'fintrack',
