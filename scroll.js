@@ -7,6 +7,16 @@
 
   const indexedImages = [...document.querySelectorAll('#screen img')];
   const taggedImages = [...document.querySelectorAll('[data-scene-img]')];
+  const allImages = [...document.querySelectorAll('.frame-screen img, #screen img, .screen img')];
+
+  // Force iOS Safari to fetch/decode off-screen / low-opacity images.
+  allImages.forEach((img) => {
+    img.loading = 'eager';
+    img.decoding = 'async';
+    if (typeof img.decode === 'function') {
+      img.decode().catch(() => {});
+    }
+  });
 
   let active = -1;
   scenes.forEach((_, i) => {
@@ -51,8 +61,8 @@
     if (!visible) return;
     setActive(Number(visible.target.getAttribute('data-scene')));
   }, {
-    threshold: [0.35, 0.55, 0.7],
-    rootMargin: '-18% 0px -28% 0px'
+    threshold: [0.25, 0.45, 0.65],
+    rootMargin: '-12% 0px -22% 0px'
   });
 
   scenes.forEach((s) => io.observe(s));

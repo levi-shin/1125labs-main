@@ -226,8 +226,12 @@ body {
   height: 100%;
   object-fit: cover;
   object-position: top center;
-  opacity: 0;
+  /* iOS Safari skips decoding fully-transparent images */
+  opacity: 0.01;
   transition: opacity 0.45s ease;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+  pointer-events: none;
 }
 .frame-screen img.is-on { opacity: 1; }
 /* Full window captures that already include macOS chrome */
@@ -283,7 +287,21 @@ body {
   object-fit: cover;
   object-position: center top;
 }
-.preview-col .frame.is-hidden { display: none; }
+/* Keep hidden frames mounted (no display:none) so iOS still decodes images */
+.preview-col .frame.is-hidden {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.preview-col .frame:not(.is-hidden) {
+  position: relative;
+  z-index: 1;
+}
 .caption {
   color: var(--muted);
   font-size: 0.85rem;
@@ -339,11 +357,16 @@ body {
     position: sticky;
     top: 56px;
     height: auto;
-    padding: 10px 0;
+    min-height: 280px;
+    padding: 10px 0 16px;
     background: linear-gradient(#f5f5f7, rgba(245,245,247,0.75));
     z-index: 5;
   }
   .frame { width: min(360px, 92%); }
+  .frame.phone { width: min(240px, 58vw); }
+  .frame.watch { width: min(200px, 48vw); }
+  .frame.mac-shot { width: min(360px, 94%); }
+  .frame.mac-shot .frame-screen { aspect-ratio: 16 / 10; }
   .scene { min-height: 68vh; }
   .progress { display: none; }
 }

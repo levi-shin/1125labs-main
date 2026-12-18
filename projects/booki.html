@@ -363,8 +363,11 @@
       height: 100%;
       object-fit: cover;
       object-position: top center;
-      opacity: 0;
+      opacity: 0.01;
       transition: opacity 0.45s ease;
+      -webkit-transform: translateZ(0);
+      transform: translateZ(0);
+      pointer-events: none;
     }
     .screen img.is-on { opacity: 1; }
 
@@ -542,9 +545,9 @@
           </div>
         </div>
         <div class="hero-phones" aria-hidden="true">
-          <img src="../screens/02-bookshelf.jpg" alt="">
-          <img src="../screens/01-home.jpg" alt="">
-          <img src="../screens/08-parent-home.jpg" alt="">
+          <img loading="eager" decoding="async" src="../screens/02-bookshelf.jpg" alt="">
+          <img loading="eager" decoding="async" src="../screens/01-home.jpg" alt="">
+          <img loading="eager" decoding="async" src="../screens/08-parent-home.jpg" alt="">
         </div>
       </div>
     </div>
@@ -660,15 +663,15 @@
       <div class="phone-shell">
         <div class="phone">
           <div class="screen" id="screen">
-            <img src="../screens/01-home.jpg" alt="" class="is-on">
-            <img src="../screens/02-bookshelf.jpg" alt="">
-            <img src="../screens/03-book-story.jpg" alt="">
-            <img src="../screens/04-badges.jpg" alt="">
-            <img src="../screens/05-shop.jpg" alt="">
-            <img src="../screens/06-stats-child.jpg" alt="">
-            <img src="../screens/07-reviews.jpg" alt="">
-            <img src="../screens/08-parent-home.jpg" alt="">
-            <img src="../screens/09-stats-parent.jpg" alt="">
+            <img loading="eager" decoding="async" src="../screens/01-home.jpg" alt="" class="is-on">
+            <img loading="eager" decoding="async" src="../screens/02-bookshelf.jpg" alt="">
+            <img loading="eager" decoding="async" src="../screens/03-book-story.jpg" alt="">
+            <img loading="eager" decoding="async" src="../screens/04-badges.jpg" alt="">
+            <img loading="eager" decoding="async" src="../screens/05-shop.jpg" alt="">
+            <img loading="eager" decoding="async" src="../screens/06-stats-child.jpg" alt="">
+            <img loading="eager" decoding="async" src="../screens/07-reviews.jpg" alt="">
+            <img loading="eager" decoding="async" src="../screens/08-parent-home.jpg" alt="">
+            <img loading="eager" decoding="async" src="../screens/09-stats-parent.jpg" alt="">
           </div>
         </div>
       </div>
@@ -716,6 +719,16 @@
     const videoFrame = document.getElementById('videoFrame');
     const VIDEO_SRC = 'https://www.youtube.com/embed/0KZREH5sgho?autoplay=1&rel=0&modestbranding=1';
     let active = -1;
+
+    images.forEach((img) => {
+      img.loading = 'eager';
+      img.decoding = 'async';
+      if (typeof img.decode === 'function') img.decode().catch(() => {});
+    });
+    document.querySelectorAll('.hero-phones img').forEach((img) => {
+      img.loading = 'eager';
+      if (typeof img.decode === 'function') img.decode().catch(() => {});
+    });
 
     function openVideo() {
       videoFrame.src = VIDEO_SRC;
