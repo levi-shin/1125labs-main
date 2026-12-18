@@ -1,35 +1,84 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="마켓 팩터 — 거시경제·빅테크 시세 수집과 AI 등락 브리핑">
-    <meta name="google-adsense-account" content="ca-pub-8514352833859910">
-    <link rel="canonical" href="https://1125labs.com/projects/market-factor.html">
-    <title>마켓 팩터 · 1125 Labs</title>
-    <style>
-        :root { --bg:#0f172a; --border:#334155; --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; }
-        * { box-sizing:border-box; }
-        body { margin:0; padding:40px 20px; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR',sans-serif; background:var(--bg); color:var(--text); line-height:1.8; display:flex; justify-content:center; }
-        .wrap { max-width:640px; width:100%; }
-        a { color:var(--accent); }
-        .back { display:inline-block; margin-bottom:20px; text-decoration:none; }
-        h1 { color:var(--accent); font-size:1.8rem; margin:0 0 8px; }
-        .meta { color:var(--muted); margin-bottom:20px; }
-        p { color:var(--muted); word-break:keep-all; }
-        .cta { display:inline-block; margin-top:8px; background:var(--accent); color:#0f172a; font-weight:700; text-decoration:none; padding:12px 18px; border-radius:8px; }
-        footer { margin-top:40px; padding-top:16px; border-top:1px solid var(--border); color:#64748b; font-size:0.88rem; }
-        footer a { color:#94a3b8; margin-right:12px; text-decoration:none; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>마켓 팩터</title>
+  <link rel="stylesheet" href="../shared.css">
 </head>
 <body>
-    <div class="wrap">
-        <a class="back" href="/">← 홈</a>
-        <h1>마켓 팩터 (Market Factor)</h1>
-        <p class="meta">거시경제·빅테크 브리핑 · 운영 중</p>
-        <p>환율·지수·관심 종목을 모아 AI로 등락 원인을 짧게 정리하는 개인용 대시보드입니다.</p>
-        <p><a class="cta" href="https://briefings.1125labs.com/" target="_blank" rel="noopener noreferrer">briefings.1125labs.com 열기 →</a></p>
-        <footer><a href="/">홈</a><a href="/privacy.html">개인정보</a></footer>
+  <header class="topbar">
+    <a class="brand" href="../index.html">1125 Labs</a>
+    <nav>
+      <a href="../index.html">Projects</a>
+      <a class="pill" href="https://briefings.1125labs.com/" target="_blank" rel="noopener">대시보드</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">마켓 팩터</p>
+    <h1>등락보다,<br>원인.</h1>
+    <p class="sub">거시·빅테크를 모아 AI가 짧게 브리핑합니다.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="https://briefings.1125labs.com/" target="_blank" rel="noopener">대시보드 바로가기</a>
+      <a class="btn btn-ghost" href="../index.html">허브로</a>
     </div>
+  </section>
+
+  <div class="stage">
+    <div class="copy-col">
+      <section class="scene" data-scene="0" data-tone="blue" data-caption="대시보드">
+        <div class="scene-card">
+          <div class="kicker">대시보드</div>
+          <h2>오늘 장,<br>한 화면.</h2>
+          <p>요약부터 지표까지.</p>
+          <div class="chips"><span class="chip">Live</span><span class="chip">요약</span></div>
+        </div>
+      </section>
+      <section class="scene" data-scene="1" data-tone="lilac" data-caption="브리핑">
+        <div class="scene-card">
+          <div class="kicker">브리핑</div>
+          <h2>왜 움직였는지<br>짧게.</h2>
+          <p>AI가 등락 원인을 정리.</p>
+          <div class="chips"><span class="chip">AI</span><span class="chip">원인</span></div>
+        </div>
+      </section>
+      <section class="scene" data-scene="2" data-tone="cream" data-caption="리포트">
+        <div class="scene-card">
+          <div class="kicker">리포트</div>
+          <h2>지난 기록도<br>남긴다.</h2>
+          <p>브리핑·리포트로 다시 보기.</p>
+        </div>
+      </section>
+    </div>
+    <aside class="preview-col">
+      <div class="frame web">
+        <div class="chrome"><div class="url">briefings.1125labs.com</div></div>
+        <div class="frame-screen" id="screen">
+          <img src="../screens/market/01-home.jpg" alt="" class="is-on">
+          <img src="../screens/market/01-home.jpg" alt="">
+          <img src="../screens/market/01-home.jpg" alt="">
+        </div>
+      </div>
+      <div class="caption" id="caption">대시보드</div>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>
+        <strong>1125 Labs</strong>
+        필요한 걸 만들고, 기록합니다.
+      </div>
+      <nav>
+      <a href="../index.html">Projects</a>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">개인정보 처리방침</a>
+      </nav>
+    </div>
+    <div class="copy">© 2026 1125 Labs</div>
+  </footer>
+  <nav class="progress" id="progress"></nav>
+  <script src="../scroll.js"></script>
 </body>
 </html>

@@ -34,6 +34,8 @@ body {
 .topbar a { color: var(--muted); text-decoration: none; font-size: 0.84rem; }
 .brand { font-size: 0.84rem; font-weight: 600; color: var(--text); text-decoration: none; }
 .pill {
+  display: inline-flex;
+  align-items: center;
   background: var(--ink);
   color: #fff;
   border-radius: 980px;
@@ -345,3 +347,28 @@ body {
   .scene { min-height: 68vh; }
   .progress { display: none; }
 }
+
+.ico { width: 18px; height: 18px; flex: 0 0 auto; display: block; }
+.btn .ico { margin-right: 8px; }
+.btn { gap: 0; }
+.store-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  text-decoration: none;
+  border: 1px solid rgba(0,0,0,0.08);
+  background: #fff;
+  color: var(--text);
+  min-height: 74px;
+}
+.store-btn .ico { width: 28px; height: 28px; }
+.store-btn .store-text { display: flex; flex-direction: column; gap: 3px; }
+.store-btn strong { font-size: 0.98rem; letter-spacing: -0.02em; }
+.store-btn .store-text > span { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+.store-btn.live { background: var(--ink); color: #fff; border-color: var(--ink); }
+.store-btn.live .store-text > span { color: rgba(255,255,255,0.72); }
+.store-btn.soon { background: #f0f0f2; color: #6e6e73; pointer-events: none; }
+.store-btn.soon .store-text > span { color: #86868b; }
+.pill .ico { width: 14px; height: 14px; margin-right: 6px; }
