@@ -122,12 +122,31 @@
     .thumb.dead { background: #ececf0; }
     .thumb img {
       width: min(160px, 42%);
+      min-width: 96px;
+      max-width: 180px;
       border-radius: 18px 18px 0 0;
       border: 3px solid rgba(255,255,255,0.9);
       aspect-ratio: 9/16;
       object-fit: cover;
       object-position: top;
       display: block;
+      -webkit-transform: translateZ(0);
+      transform: translateZ(0);
+    }
+    .thumb img.wide-shot {
+      width: 88%;
+      max-width: none;
+      min-width: 0;
+      border-radius: 12px 12px 0 0;
+      aspect-ratio: 16/10;
+    }
+    .thumb img.watch-shot {
+      width: min(110px, 28%);
+      min-width: 72px;
+      margin-left: -18px;
+      border-radius: 28px;
+      aspect-ratio: 5/6;
+      transform: rotate(6deg);
     }
     .thumb .panel {
       width: 86%;
@@ -152,7 +171,15 @@
     @media (max-width: 760px) {
       .grid { grid-template-columns: 1fr; }
       .card, .card.wide { grid-column: auto; grid-template-columns: 1fr; min-height: 0; }
-      .thumb { min-height: 180px; }
+      .thumb {
+        min-height: 200px;
+        height: 200px;
+      }
+      .thumb img {
+        width: min(140px, 46%);
+        min-width: 110px;
+      }
+      .thumb img.wide-shot { width: 90%; }
     }
   </style>
 </head>
@@ -179,8 +206,8 @@
           <div class="meta">자세히 보기 →</div>
         </div>
         <div class="thumb booki">
-          <img src="screens/01-home.jpg" alt="">
-          <img src="screens/08-parent-home.jpg" alt="" style="width:min(140px,36%); margin-left:-28px; transform:rotate(6deg);">
+          <img src="screens/01-home.jpg" alt="" loading="eager" decoding="async">
+          <img src="screens/08-parent-home.jpg" alt="" loading="eager" decoding="async" style="width:min(140px,36%);min-width:96px;margin-left:-28px;transform:rotate(6deg);">
         </div>
       </a>
 
@@ -192,8 +219,8 @@
           <div class="meta">자세히 보기 →</div>
         </div>
         <div class="thumb orbit">
-          <img src="screens/orbit/01-home.jpg" alt="">
-          <img src="screens/orbit/06-watch-pulse.jpg" alt="" style="width:min(110px,28%); margin-left:-18px; border-radius:28px; aspect-ratio:5/6; transform:rotate(6deg);">
+          <img src="screens/orbit/01-home.jpg" alt="" loading="eager" decoding="async">
+          <img class="watch-shot" src="screens/orbit/06-watch-pulse.jpg" alt="" loading="eager" decoding="async">
         </div>
       </a>
 
@@ -205,7 +232,7 @@
           <div class="meta">자세히 보기 →</div>
         </div>
         <div class="thumb diablo">
-          <img src="screens/diablo/01-home.jpg" alt="" style="width:88%;border-radius:12px 12px 0 0;aspect-ratio:16/10;object-fit:cover;object-position:top;">
+          <img class="wide-shot" src="screens/diablo/01-home.jpg" alt="" loading="eager" decoding="async">
         </div>
       </a>
 
@@ -217,7 +244,7 @@
           <div class="meta">자세히 보기 →</div>
         </div>
         <div class="thumb market">
-          <img src="screens/market/01-home.jpg" alt="" style="width:88%;border-radius:12px 12px 0 0;aspect-ratio:16/10;object-fit:cover;object-position:top;">
+          <img class="wide-shot" src="screens/market/01-home.jpg" alt="" loading="eager" decoding="async">
         </div>
       </a>
 
@@ -229,7 +256,7 @@
           <div class="meta">자세히 보기 →</div>
         </div>
         <div class="thumb battery">
-          <img src="screens/battery/02-result.jpg?v=2" alt="" style="width:88%;border-radius:12px 12px 0 0;aspect-ratio:16/10;object-fit:cover;object-position:top;">
+          <img class="wide-shot" src="screens/battery/02-result.jpg?v=3" alt="" loading="eager" decoding="async">
         </div>
       </a>
 
