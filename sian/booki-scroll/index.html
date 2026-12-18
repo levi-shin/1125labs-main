@@ -39,7 +39,6 @@
     }
     .topbar nav { display: flex; gap: 18px; align-items: center; }
     .topbar a { color: var(--muted); text-decoration: none; font-size: 0.84rem; }
-    .topbar a:hover { color: var(--text); }
     .brand { font-size: 0.84rem; font-weight: 600; color: var(--text); text-decoration: none; }
     .pill {
       background: var(--ink);
@@ -52,9 +51,9 @@
     }
 
     .hero {
-      max-width: 980px;
+      max-width: 1100px;
       margin: 0 auto;
-      padding: 72px 24px 36px;
+      padding: 56px 24px 20px;
       text-align: center;
     }
     .eyebrow {
@@ -71,46 +70,116 @@
       font-weight: 700;
     }
     .hero .sub {
-      margin: 18px auto 0;
+      margin: 16px auto 28px;
       max-width: 34rem;
       color: var(--muted);
       font-size: 1.15rem;
       word-break: keep-all;
     }
+    .hero-stage {
+      margin: 0 auto;
+      max-width: 920px;
+      border-radius: 32px;
+      overflow: hidden;
+      background: linear-gradient(160deg, #e8f3ff 0%, #fff6e8 48%, #f3e9ff 100%);
+      border: 1px solid rgba(0,0,0,0.04);
+      min-height: 320px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: end;
+      gap: 12px;
+      padding: 28px 28px 0;
+    }
+    .hero-copy {
+      text-align: left;
+      padding-bottom: 36px;
+    }
+    .hero-copy h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    .hero-copy p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 18rem;
+      word-break: keep-all;
+    }
+    .hero-phones {
+      position: relative;
+      height: 300px;
+    }
+    .hero-phones img {
+      position: absolute;
+      width: 168px;
+      border-radius: 22px;
+      border: 4px solid #fff;
+      background: #111;
+      object-fit: cover;
+      object-position: top;
+      aspect-ratio: 9/17;
+    }
+    .hero-phones img:nth-child(1) {
+      left: 18px; bottom: 0; transform: rotate(-8deg);
+      z-index: 1;
+    }
+    .hero-phones img:nth-child(2) {
+      left: 50%; bottom: 8px; transform: translateX(-50%) rotate(2deg);
+      z-index: 3; width: 186px;
+    }
+    .hero-phones img:nth-child(3) {
+      right: 10px; bottom: 0; transform: rotate(9deg);
+      z-index: 2;
+    }
 
     .stage {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
-      gap: 24px;
+      grid-template-columns: minmax(0, 1fr) minmax(300px, 440px);
+      gap: 28px;
       max-width: 1120px;
       margin: 0 auto;
-      padding: 0 24px 18vh;
+      padding: 28px 24px 16vh;
     }
-    .copy-col { padding-top: 4vh; }
+    .copy-col { padding-top: 2vh; }
     .phone-col {
       position: sticky;
       top: 78px;
       height: calc(100vh - 100px);
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 14px;
       align-self: start;
     }
 
     .scene {
-      min-height: 86vh;
+      min-height: 84vh;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 10vh 8px;
-      opacity: 0.22;
-      transform: translateY(12px);
+      padding: 8vh 0;
+      opacity: 0.24;
+      transform: translateY(10px);
       transition: opacity 0.35s ease, transform 0.35s ease;
     }
     .scene.is-active {
       opacity: 1;
       transform: none;
     }
+    .scene-card {
+      background: var(--card);
+      border-radius: 28px;
+      border: 1px solid rgba(0,0,0,0.04);
+      padding: 34px 32px;
+      max-width: 520px;
+    }
+    .scene[data-tone="blue"] .scene-card { background: #eef5ff; }
+    .scene[data-tone="cream"] .scene-card { background: #fff7ec; }
+    .scene[data-tone="lilac"] .scene-card { background: #f4efff; }
+    .scene[data-tone="mint"] .scene-card { background: #eaf8f2; }
+    .scene[data-tone="peach"] .scene-card { background: #fff0ea; }
     .kicker {
       color: var(--muted);
       font-size: 0.92rem;
@@ -118,23 +187,37 @@
       margin-bottom: 12px;
     }
     .scene h2 {
-      margin: 0 0 14px;
-      font-size: clamp(2rem, 4.2vw, 3.2rem);
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4vw, 3rem);
       letter-spacing: -0.04em;
       line-height: 1.12;
       font-weight: 700;
       color: var(--text);
-      max-width: 11em;
       word-break: keep-all;
     }
     .scene p {
       margin: 0;
-      max-width: 22rem;
       color: var(--muted);
-      font-size: 1.12rem;
+      font-size: 1.08rem;
       word-break: keep-all;
+      max-width: 22rem;
     }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .chip {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+      background: rgba(255,255,255,0.7);
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 999px;
+      padding: 7px 11px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
     .btn {
       display: inline-flex;
       align-items: center;
@@ -149,13 +232,13 @@
     .btn-ghost {
       border: 1px solid var(--line);
       color: var(--accent);
-      background: transparent;
+      background: #fff;
     }
 
     .phone-shell {
-      width: min(300px, 70vw);
+      width: min(320px, 74vw);
       padding: 18px;
-      border-radius: 40px;
+      border-radius: 42px;
       background: var(--card);
       border: 1px solid rgba(0,0,0,0.06);
     }
@@ -199,6 +282,38 @@
     }
     .screen img.is-on { opacity: 1; }
 
+    .caption {
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      min-height: 1.2em;
+    }
+
+    .strip {
+      max-width: 1120px;
+      margin: 0 auto 10vh;
+      padding: 0 24px;
+    }
+    .strip-inner {
+      border-radius: 28px;
+      background: #1d1d1f;
+      color: #fff;
+      padding: 36px 32px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .strip h3 {
+      margin: 0 0 8px;
+      font-size: 1.7rem;
+      letter-spacing: -0.03em;
+    }
+    .strip p { margin: 0; color: #a1a1a6; word-break: keep-all; }
+    .strip-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+    .strip .btn-primary { background: #fff; color: #1d1d1f; }
+    .strip .btn-ghost { border-color: #424245; color: #fff; background: transparent; }
+
     .progress {
       position: fixed;
       right: 18px;
@@ -223,8 +338,9 @@
       height: 18px;
     }
 
-    @media (max-width: 860px) {
-      .stage { grid-template-columns: 1fr; }
+    @media (max-width: 900px) {
+      .hero-stage, .stage, .strip-inner { grid-template-columns: 1fr; }
+      .hero-phones { height: 260px; margin: 0 auto; width: min(360px, 100%); }
       .phone-col {
         position: sticky;
         top: 56px;
@@ -234,9 +350,9 @@
         z-index: 5;
       }
       .phone-shell { width: min(220px, 56vw); padding: 12px; }
-      .scene { min-height: 68vh; }
+      .scene { min-height: 70vh; }
       .progress { display: none; }
-      .hero { padding-top: 40px; }
+      .strip-actions { justify-content: flex-start; }
     }
   </style>
 </head>
@@ -254,65 +370,125 @@
     <p class="eyebrow">Booki</p>
     <h1>아이의 독서가<br>쌓이는 방식.</h1>
     <p class="sub">목록이 아니라 통장처럼. 가족 안에서만.</p>
+    <div class="hero-stage">
+      <div class="hero-copy">
+        <h2>읽기 → 기록 → 자랑</h2>
+        <p>스캔하고, 남기고, 가족이 같이 본다.</p>
+      </div>
+      <div class="hero-phones" aria-hidden="true">
+        <img src="screens/02-bookshelf.jpg" alt="">
+        <img src="screens/01-home.jpg" alt="">
+        <img src="screens/08-parent-home.jpg" alt="">
+      </div>
+    </div>
   </section>
 
   <div class="stage">
     <div class="copy-col">
-      <section class="scene" data-scene="0">
-        <div class="kicker">아이</div>
-        <h2>오늘,<br>무슨 책?</h2>
-        <p>열면 바로 읽기 시작.</p>
+      <section class="scene" data-scene="0" data-tone="blue" data-caption="아이 홈">
+        <div class="scene-card">
+          <div class="kicker">아이</div>
+          <h2>오늘,<br>무슨 책?</h2>
+          <p>열면 바로 읽기 시작.</p>
+          <div class="chips">
+            <span class="chip">스캔</span>
+            <span class="chip">독후감</span>
+            <span class="chip">책장</span>
+          </div>
+        </div>
       </section>
 
-      <section class="scene" data-scene="1">
-        <div class="kicker">책장</div>
-        <h2>읽은 책이<br>남는다.</h2>
-        <p>꽂아 두면 끝이 아니라, 쌓인 흔적.</p>
+      <section class="scene" data-scene="1" data-tone="cream" data-caption="내 책장">
+        <div class="scene-card">
+          <div class="kicker">책장</div>
+          <h2>읽은 책이<br>남는다.</h2>
+          <p>꽂아 두면 끝이 아니라, 쌓인 흔적.</p>
+          <div class="chips">
+            <span class="chip">읽는 중</span>
+            <span class="chip">다 읽음</span>
+          </div>
+        </div>
       </section>
 
-      <section class="scene" data-scene="2">
-        <div class="kicker">한 권</div>
-        <h2>다 읽으면<br>이야기가 된다.</h2>
-        <p>언제 끝냈는지, 어땠는지.</p>
+      <section class="scene" data-scene="2" data-tone="lilac" data-caption="책 이야기">
+        <div class="scene-card">
+          <div class="kicker">한 권</div>
+          <h2>다 읽으면<br>이야기가 된다.</h2>
+          <p>언제 끝냈는지, 어땠는지.</p>
+          <div class="chips">
+            <span class="chip">완료일</span>
+            <span class="chip">별점</span>
+            <span class="chip">한마디</span>
+          </div>
+        </div>
       </section>
 
-      <section class="scene" data-scene="3">
-        <div class="kicker">뱃지</div>
-        <h2>읽은 만큼<br>자랑해도 된다.</h2>
-        <p>첫 권부터, 차곡차곡.</p>
+      <section class="scene" data-scene="3" data-tone="mint" data-caption="뱃지">
+        <div class="scene-card">
+          <div class="kicker">뱃지</div>
+          <h2>읽은 만큼<br>자랑해도 된다.</h2>
+          <p>첫 권부터, 차곡차곡.</p>
+          <div class="chips">
+            <span class="chip">첫 독서</span>
+            <span class="chip">연속</span>
+            <span class="chip">목표</span>
+          </div>
+        </div>
       </section>
 
-      <section class="scene" data-scene="4">
-        <div class="kicker">상점</div>
-        <h2>읽을수록<br>친구가 생긴다.</h2>
-        <p>다 읽으면 포인트. 그걸로 키우는 알 친구.</p>
+      <section class="scene" data-scene="4" data-tone="peach" data-caption="상점">
+        <div class="scene-card">
+          <div class="kicker">상점</div>
+          <h2>읽을수록<br>친구가 생긴다.</h2>
+          <p>다 읽으면 포인트. 그걸로 키우는 알 친구.</p>
+          <div class="chips">
+            <span class="chip">포인트</span>
+            <span class="chip">알 친구</span>
+          </div>
+        </div>
       </section>
 
-      <section class="scene" data-scene="5">
-        <div class="kicker">통계</div>
-        <h2>숫자로 보는<br>성장.</h2>
-        <p>권수, 쪽수, 연속 독서.</p>
+      <section class="scene" data-scene="5" data-tone="blue" data-caption="통계">
+        <div class="scene-card">
+          <div class="kicker">통계</div>
+          <h2>숫자로 보는<br>성장.</h2>
+          <p>권수, 쪽수, 연속 독서.</p>
+          <div class="chips">
+            <span class="chip">이번 주</span>
+            <span class="chip">연속</span>
+          </div>
+        </div>
       </section>
 
-      <section class="scene" data-scene="6">
-        <div class="kicker">한마디</div>
-        <h2>짧게 남겨도<br>충분하다.</h2>
-        <p>별점과 한 줄. 그게 독후감.</p>
+      <section class="scene" data-scene="6" data-tone="cream" data-caption="독후감">
+        <div class="scene-card">
+          <div class="kicker">한마디</div>
+          <h2>짧게 남겨도<br>충분하다.</h2>
+          <p>별점과 한 줄. 그게 독후감.</p>
+        </div>
       </section>
 
-      <section class="scene" data-scene="7">
-        <div class="kicker">부모</div>
-        <h2>아이 둘,<br>한눈에.</h2>
-        <p>누가 뭘 읽는지 부모가 본다.</p>
+      <section class="scene" data-scene="7" data-tone="lilac" data-caption="부모 홈">
+        <div class="scene-card">
+          <div class="kicker">부모</div>
+          <h2>아이 둘,<br>한눈에.</h2>
+          <p>누가 뭘 읽는지 부모가 본다.</p>
+          <div class="chips">
+            <span class="chip">가족 포인트</span>
+            <span class="chip">아이별</span>
+          </div>
+        </div>
       </section>
 
-      <section class="scene" data-scene="8">
-        <div class="kicker">가족</div>
-        <h2>이번 달,<br>얼마나 읽었지.</h2>
-        <p>아이별로 흐름이 보인다.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="https://apps.apple.com/kr/app/%EB%8F%85%EC%84%9C%ED%86%B5%EC%9E%A5-booki/id6827537371" target="_blank" rel="noopener">App Store에서 보기</a>
-          <a class="btn btn-ghost" href="https://youtube.com/shorts/0KZREH5sgho" target="_blank" rel="noopener">소개 영상</a>
+      <section class="scene" data-scene="8" data-tone="mint" data-caption="독서 통계">
+        <div class="scene-card">
+          <div class="kicker">가족</div>
+          <h2>이번 달,<br>얼마나 읽었지.</h2>
+          <p>아이별로 흐름이 보인다.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://apps.apple.com/kr/app/%EB%8F%85%EC%84%9C%ED%86%B5%EC%9E%A5-booki/id6827537371" target="_blank" rel="noopener">App Store에서 보기</a>
+            <a class="btn btn-ghost" href="https://youtube.com/shorts/0KZREH5sgho" target="_blank" rel="noopener">소개 영상</a>
+          </div>
         </div>
       </section>
     </div>
@@ -321,20 +497,34 @@
       <div class="phone-shell">
         <div class="phone">
           <div class="screen" id="screen">
-            <img src="screens/01-home.jpg" alt="" data-i="0" class="is-on">
-            <img src="screens/02-bookshelf.jpg" alt="" data-i="1">
-            <img src="screens/03-book-story.jpg" alt="" data-i="2">
-            <img src="screens/04-badges.jpg" alt="" data-i="3">
-            <img src="screens/05-shop.jpg" alt="" data-i="4">
-            <img src="screens/06-stats-child.jpg" alt="" data-i="5">
-            <img src="screens/07-reviews.jpg" alt="" data-i="6">
-            <img src="screens/08-parent-home.jpg" alt="" data-i="7">
-            <img src="screens/09-stats-parent.jpg" alt="" data-i="8">
+            <img src="screens/01-home.jpg" alt="" class="is-on">
+            <img src="screens/02-bookshelf.jpg" alt="">
+            <img src="screens/03-book-story.jpg" alt="">
+            <img src="screens/04-badges.jpg" alt="">
+            <img src="screens/05-shop.jpg" alt="">
+            <img src="screens/06-stats-child.jpg" alt="">
+            <img src="screens/07-reviews.jpg" alt="">
+            <img src="screens/08-parent-home.jpg" alt="">
+            <img src="screens/09-stats-parent.jpg" alt="">
           </div>
         </div>
       </div>
+      <div class="caption" id="caption">아이 홈</div>
     </aside>
   </div>
+
+  <section class="strip">
+    <div class="strip-inner">
+      <div>
+        <h3>가족 독서, 지금 시작.</h3>
+        <p>개인정보 처리방침은 허브에 그대로 있습니다.</p>
+      </div>
+      <div class="strip-actions">
+        <a class="btn btn-primary" href="https://apps.apple.com/kr/app/%EB%8F%85%EC%84%9C%ED%86%B5%EC%9E%A5-booki/id6827537371" target="_blank" rel="noopener">받기</a>
+        <a class="btn btn-ghost" href="/privacy.html">개인정보</a>
+      </div>
+    </div>
+  </section>
 
   <nav class="progress" id="progress" aria-label="장면 이동"></nav>
 
@@ -342,6 +532,7 @@
     const scenes = [...document.querySelectorAll('.scene')];
     const images = [...document.querySelectorAll('#screen img')];
     const progress = document.getElementById('progress');
+    const caption = document.getElementById('caption');
     let active = -1;
 
     scenes.forEach((_, i) => {
@@ -361,6 +552,7 @@
       scenes.forEach((el, idx) => el.classList.toggle('is-active', idx === i));
       images.forEach((img, idx) => img.classList.toggle('is-on', idx === i));
       dots.forEach((d, idx) => d.classList.toggle('is-on', idx === i));
+      caption.textContent = scenes[i].dataset.caption || '';
     }
 
     const io = new IntersectionObserver((entries) => {
