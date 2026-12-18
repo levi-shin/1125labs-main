@@ -23,6 +23,7 @@
       font-family: "SF Pro Display", "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+      padding-bottom: 76px;
     }
     .topbar {
       position: sticky;
@@ -70,15 +71,63 @@
       font-weight: 700;
     }
     .hero .sub {
-      margin: 16px auto 28px;
+      margin: 16px auto 18px;
       max-width: 34rem;
       color: var(--muted);
       font-size: 1.15rem;
       word-break: keep-all;
     }
-    .hero-stage {
+    .hero-stores {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0 auto 28px;
+      max-width: 520px;
+    }
+    .hero-stores .store-btn {
+      min-width: 180px;
+      text-align: left;
+    }
+    .hero-media {
       margin: 0 auto;
-      max-width: 920px;
+      max-width: 980px;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .shorts-card {
+      background: #111;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.08);
+      aspect-ratio: 9 / 16;
+      position: relative;
+    }
+    .shorts-card iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .shorts-open {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 2;
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 12px;
+      background: rgba(255,255,255,0.92);
+      color: #1d1d1f;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .hero-stage {
       border-radius: 32px;
       overflow: hidden;
       background: linear-gradient(160deg, #e8f3ff 0%, #fff6e8 48%, #f3e9ff 100%);
@@ -434,12 +483,52 @@
       height: 18px;
     }
 
+    .dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: rgba(29,29,31,0.94);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    }
+    .dock-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .dock .store-btn.live {
+      background: #fff;
+      color: #1d1d1f;
+      border-color: #fff;
+      min-height: 0;
+      padding: 11px 14px;
+      border-radius: 14px;
+    }
+    .dock .store-btn.live span { color: #6e6e73; }
+    .dock .store-btn.soon {
+      background: #2c2c2e;
+      color: #a1a1a6;
+      border-color: #3a3a3c;
+      min-height: 0;
+      padding: 11px 14px;
+      border-radius: 14px;
+    }
+
       @media (max-width: 900px) {
-      .hero-stage, .stage, .strip-inner { grid-template-columns: 1fr; }
+      .hero-media, .hero-stage, .stage, .strip-inner { grid-template-columns: 1fr; }
+      .shorts-card {
+        width: min(260px, 70vw);
+        margin: 0 auto;
+      }
       .hero-phones { height: 260px; margin: 0 auto; width: min(360px, 100%); }
       .phone-col {
         position: sticky;
-        top: 56px;
+        top: 120px;
         height: auto;
         padding: 10px 0;
         background: linear-gradient(#f5f5f7, rgba(245,245,247,0.75));
@@ -449,6 +538,7 @@
       .scene { min-height: 70vh; }
       .progress { display: none; }
       .store-row, .strip-actions { grid-template-columns: 1fr; }
+      .phone-col { top: 56px; }
     }
   </style>
 </head>
@@ -466,15 +556,40 @@
     <p class="eyebrow">Booki</p>
     <h1>아이의 독서가<br>쌓이는 방식.</h1>
     <p class="sub">목록이 아니라 통장처럼. 가족 안에서만.</p>
-    <div class="hero-stage">
-      <div class="hero-copy">
-        <h2>읽기 → 기록 → 자랑</h2>
-        <p>스캔하고, 남기고, 가족이 같이 본다.</p>
+    <div class="hero-stores">
+      <a class="store-btn live" href="https://apps.apple.com/kr/app/%EB%8F%85%EC%84%9C%ED%86%B5%EC%9E%A5-booki/id6827537371" target="_blank" rel="noopener">
+        <strong>iPhone</strong>
+        <span>App Store에서 받기</span>
+      </a>
+      <div class="store-btn soon" aria-disabled="true">
+        <strong>Android</strong>
+        <span>준비 중</span>
       </div>
-      <div class="hero-phones" aria-hidden="true">
-        <img src="screens/02-bookshelf.jpg" alt="">
-        <img src="screens/01-home.jpg" alt="">
-        <img src="screens/08-parent-home.jpg" alt="">
+    </div>
+    <div class="hero-media">
+      <div class="shorts-card">
+        <iframe
+          src="https://www.youtube.com/embed/0KZREH5sgho?rel=0&modestbranding=1"
+          title="Booki 소개 영상"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+          referrerpolicy="strict-origin-when-cross-origin"
+        ></iframe>
+        <button type="button" class="shorts-open" data-open-video>크게 보기</button>
+      </div>
+      <div class="hero-stage">
+        <div class="hero-copy">
+          <h2>읽기 → 기록 → 자랑</h2>
+          <p>스캔하고, 남기고, 가족이 같이 본다.</p>
+          <div class="cta-row" style="margin-top:18px;">
+            <button type="button" class="btn btn-ghost" data-open-video>소개 영상</button>
+          </div>
+        </div>
+        <div class="hero-phones" aria-hidden="true">
+          <img src="screens/02-bookshelf.jpg" alt="">
+          <img src="screens/01-home.jpg" alt="">
+          <img src="screens/08-parent-home.jpg" alt="">
+        </div>
       </div>
     </div>
   </section>
@@ -592,7 +707,7 @@
             </div>
           </div>
           <div class="cta-row">
-            <button type="button" class="btn btn-ghost" id="openVideoBtn">소개 영상</button>
+            <button type="button" class="btn btn-ghost" data-open-video>소개 영상</button>
           </div>
         </div>
       </section>
@@ -638,6 +753,19 @@
     </div>
   </section>
 
+  <div class="dock" aria-label="고정 다운로드">
+    <div class="dock-inner">
+      <a class="store-btn live" href="https://apps.apple.com/kr/app/%EB%8F%85%EC%84%9C%ED%86%B5%EC%9E%A5-booki/id6827537371" target="_blank" rel="noopener">
+        <strong>iPhone</strong>
+        <span>App Store에서 받기</span>
+      </a>
+      <div class="store-btn soon" aria-disabled="true">
+        <strong>Android</strong>
+        <span>준비 중</span>
+      </div>
+    </div>
+  </div>
+
   <nav class="progress" id="progress" aria-label="장면 이동"></nav>
 
   <div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Booki 소개 영상" hidden>
@@ -677,7 +805,9 @@
       document.body.style.overflow = '';
     }
 
-    document.getElementById('openVideoBtn').addEventListener('click', openVideo);
+    document.querySelectorAll('[data-open-video]').forEach((btn) => {
+      btn.addEventListener('click', openVideo);
+    });
     document.getElementById('closeVideoBtn').addEventListener('click', closeVideo);
     videoModal.addEventListener('click', (e) => {
       if (e.target === videoModal) closeVideo();
