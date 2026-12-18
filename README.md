@@ -1,61 +1,19 @@
 # 1125 Labs
 
-> 내가 필요해서 만들고, 재미있어서 계속 만드는 것들을 기록합니다.
+> 필요한 걸 만들고, 기록한다.
 
-완성된 프로젝트도 있고, 아직 개발 중인 프로젝트도 있습니다.  
-작게 시작해서 하나씩 만들어가고 있습니다.
-
----
+개인 프로젝트 허브 — [1125labs.com](https://1125labs.com)
 
 ## Projects
 
-### 디아블로 백서
+- **Booki — 독서 통장** (운영 중) — [App Store](https://apps.apple.com/kr/app/%EB%8F%85%EC%84%9C%ED%86%B5%EC%9E%A5-booki/id6827537371)
+- **orbit-eye** (App Store 심사 중) — GitHub·GitLab 활동으로 사이드 프로젝트 Pulse
+- **디아블로 백서** — [diablo.1125labs.com](https://diablo.1125labs.com)
+- **마켓 팩터** — [briefings.1125labs.com](https://briefings.1125labs.com)
+- **배터리 상태 체크** — [dmg](https://github.com/levi-shin/1125labs-main/releases/download/battery-v1.0/iPadBatteryInspector.dmg)
 
-**Diablo Whitepaper**
+## About
 
-디아블로를 플레이하면서 필요한 정보들을 정리하고 탐색하기 위한 프로젝트입니다.
-
-게임을 하며 직접 찾아보고 정리했던 정보들을 한곳에 모으고,  
-필요한 정보를 조금 더 편하게 찾아볼 수 있도록 만들고 있습니다.
-
-🔗 **[diablo.1125labs.com](https://diablo.1125labs.com)**
-
----
-
-### Booki — 독서 통장
-
-**운영 중**
-
-아이의 독서 기록을 가족 안에서 쌓아 가는 앱입니다.
-
-🔗 **[App Store](https://apps.apple.com/kr/app/%EB%8F%85%EC%84%9C%ED%86%B5%EC%9E%A5-booki/id6827537371)**
-
----
-
-## About 1125 Labs
-
-1125 Labs는 회사가 아닙니다.
-
-필요한 것을 직접 만들어보고,  
-궁금한 것을 실험하고,  
-만들면서 배운 것들을 기록하는 작은 공간입니다.
-
-완성된 프로젝트만 보여주기보다는  
-아직 만들어가는 중인 프로젝트와 그 과정도 함께 기록하려고 합니다.
-
----
-
-## What's next?
-
-새로운 아이디어가 생기면 또 하나씩 만들어볼 예정입니다.
-
-어쩌면 완성되지 않을 수도 있고,  
-생각보다 오래 걸릴 수도 있습니다.
-
-그래도 일단 만들어봅니다.
-
-**Build. Learn. Repeat.**
-
----
+1125 Labs는 회사가 아닙니다. Build. Learn. Repeat.
 
 © 1125 Labs
