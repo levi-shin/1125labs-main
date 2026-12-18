@@ -228,6 +228,60 @@ body {
   transition: opacity 0.45s ease;
 }
 .frame-screen img.is-on { opacity: 1; }
+/* Full window captures that already include macOS chrome */
+.frame.mac-shot {
+  background: transparent;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 18px 48px rgba(0,0,0,0.12);
+}
+.frame.mac-shot .chrome { display: none; }
+.frame.mac-shot .frame-screen {
+  aspect-ratio: 16 / 12;
+  background: #1c1c1e;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.frame.mac-shot .frame-screen img {
+  object-fit: contain;
+  object-position: center top;
+}
+.frame.phone {
+  width: min(300px, 72vw);
+  padding: 14px;
+  background: #fff;
+  border-radius: 40px;
+  border: 1px solid rgba(0,0,0,0.06);
+}
+.frame.phone .frame-screen {
+  aspect-ratio: 9 / 19.2;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #000;
+}
+.frame.phone .frame-screen img {
+  object-fit: cover;
+  object-position: top center;
+}
+.frame.watch {
+  width: min(240px, 58vw);
+  padding: 10px;
+  background: #1d1d1f;
+  border-radius: 48px;
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.18);
+}
+.frame.watch .frame-screen {
+  aspect-ratio: 5 / 6.1;
+  border-radius: 36px;
+  overflow: hidden;
+  background: #000;
+}
+.frame.watch .frame-screen img {
+  object-fit: cover;
+  object-position: center top;
+}
+.preview-col .frame.is-hidden { display: none; }
 .caption {
   color: var(--muted);
   font-size: 0.85rem;

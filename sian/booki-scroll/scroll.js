@@ -1,9 +1,12 @@
 (() => {
   const scenes = [...document.querySelectorAll('.scene')];
-  const images = [...document.querySelectorAll('#screen img')];
   const progress = document.getElementById('progress');
   const caption = document.getElementById('caption');
-  if (!scenes.length || !images.length || !progress) return;
+  const frames = [...document.querySelectorAll('[data-preview-frame]')];
+  if (!scenes.length || !progress) return;
+
+  const indexedImages = [...document.querySelectorAll('#screen img')];
+  const taggedImages = [...document.querySelectorAll('[data-scene-img]')];
 
   let active = -1;
   scenes.forEach((_, i) => {
@@ -21,9 +24,24 @@
     if (i === active) return;
     active = i;
     scenes.forEach((el, idx) => el.classList.toggle('is-active', idx === i));
-    images.forEach((img, idx) => img.classList.toggle('is-on', idx === i));
     dots.forEach((d, idx) => d.classList.toggle('is-on', idx === i));
     if (caption) caption.textContent = scenes[i].dataset.caption || '';
+
+    const preview = scenes[i].dataset.preview || '';
+    if (frames.length && preview) {
+      frames.forEach((frame) => {
+        const match = frame.getAttribute('data-preview-frame') === preview;
+        frame.classList.toggle('is-hidden', !match);
+      });
+    }
+
+    if (taggedImages.length) {
+      taggedImages.forEach((img) => {
+        img.classList.toggle('is-on', Number(img.dataset.sceneImg) === i);
+      });
+    } else {
+      indexedImages.forEach((img, idx) => img.classList.toggle('is-on', idx === i));
+    }
   }
 
   const io = new IntersectionObserver((entries) => {
