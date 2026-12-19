@@ -218,8 +218,19 @@
       font-size: 0.78rem;
     }
     .thumb .panel strong { display: block; font-size: 0.95rem; margin-bottom: 6px; }
-    .dead { opacity: 0.62; }
-    .dead .meta { color: var(--muted); }
+    .card.dead {
+      grid-template-columns: 1fr;
+      min-height: 0;
+      opacity: 0.78;
+      pointer-events: none;
+      background: #f0f0f2;
+    }
+    .card.dead .card-body { padding: 22px 24px; }
+    .card.dead .meta {
+      border-color: #e5e5ea;
+      color: var(--muted);
+      background: #f5f5f7;
+    }
     footer {
       margin-top: 48px;
       text-align: center;
@@ -229,7 +240,7 @@
     footer a { color: var(--muted); }
     @media (max-width: 760px) {
       .grid { grid-template-columns: 1fr; }
-      .card, .card.wide { grid-column: auto; grid-template-columns: 1fr; min-height: 0; }
+      .card, .card.wide, .card.dead { grid-column: auto; grid-template-columns: 1fr; min-height: 0; }
       .thumb {
         min-height: 200px;
         height: 200px;
@@ -330,20 +341,13 @@
         </div>
       </a>
 
-      <a class="card dead" href="#">
+      <div class="card dead">
         <div class="card-body">
           <div class="label">중단됨</div>
           <h2>FinTrack</h2>
-          <p>개인 재무 기록. 접음.</p>
-          <span class="meta">기록만 남김</span>
+          <p>개인 재무 기록. 접음. 기록만 남김.</p>
         </div>
-        <div class="thumb dead">
-          <div class="panel">
-            <strong>Archived</strong>
-            중단됨
-          </div>
-        </div>
-      </a>
+      </div>
     </section>
 
     <footer>
