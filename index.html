@@ -80,7 +80,12 @@
     }
     .card:hover { transform: scale(1.01); }
     .card.wide { grid-column: 1 / -1; min-height: 260px; grid-template-columns: 1.05fr 1fr; }
-    .card-body { padding: 28px 24px; display: flex; flex-direction: column; justify-content: center; }
+    .card.split { cursor: pointer; position: relative; }
+    .card-body { padding: 28px 24px; display: flex; flex-direction: column; justify-content: center; position: relative; z-index: 1; }
+    .card.split .card-body { pointer-events: none; }
+    .card.split .card-actions a,
+    .card.split .card-actions .store-chip,
+    .card.split .thumb { pointer-events: auto; }
     .label {
       font-size: 0.78rem;
       color: var(--muted);
@@ -100,10 +105,24 @@
       word-break: keep-all;
     }
     .meta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       margin-top: 16px;
+      width: fit-content;
+      padding: 8px 14px;
+      border-radius: 980px;
+      border: 1px solid var(--line);
+      background: #fff;
       color: var(--accent);
-      font-size: 0.9rem;
-      font-weight: 600;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .dead .meta {
+      border-color: #e5e5ea;
+      color: var(--muted);
+      background: #f5f5f7;
     }
     .card-actions {
       display: flex;
@@ -111,8 +130,19 @@
       align-items: center;
       gap: 8px;
       margin-top: 16px;
+      position: relative;
+      z-index: 2;
     }
     .card-actions .meta { margin-top: 0; }
+    .card-hit {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .thumb {
+      position: relative;
+      z-index: 1;
+    }
     .store-chip {
       display: inline-flex;
       align-items: center;
@@ -227,7 +257,8 @@
     </section>
 
     <section class="grid">
-      <div class="card wide">
+      <div class="card wide split">
+        <a class="card-hit" href="./projects/booki.html" aria-label="Booki 자세히 보기"></a>
         <div class="card-body">
           <div class="label">운영 중 · App</div>
           <h2>Booki — 독서 통장</h2>
@@ -241,7 +272,7 @@
               <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.5 19.1 6.8a.5.5 0 0 0-.9-.5l-1.5 2.6A9.3 9.3 0 0 0 12 7.8c-1.7 0-3.3.4-4.7 1.1L5.8 6.3a.5.5 0 1 0-.9.5l1.5 2.7A8.9 8.9 0 0 0 3.2 14v.7c0 .4.3.7.7.7h1.1v4.1c0 .8.6 1.4 1.4 1.4h1.3c.8 0 1.4-.6 1.4-1.4V15.4h5.8v4.1c0 .8.6 1.4 1.4 1.4h1.3c.8 0 1.4-.6 1.4-1.4V15.4h1.1c.4 0 .7-.3.7-.7V14c0-1.8-.6-3.4-1.7-4.5zM8.4 12.6a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8zm7.2 0a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8z"/></svg>
               Android · 준비 중
             </span>
-            <a class="meta" href="./projects/booki.html">자세히 보기 →</a>
+            <a class="meta" href="./projects/booki.html">자세히 보기</a>
           </div>
         </div>
         <a class="thumb booki" href="./projects/booki.html">
@@ -255,7 +286,7 @@
           <div class="label">심사 중 · App</div>
           <h2>orbit-pulse</h2>
           <p>사이드 프로젝트의 맥박. iPhone · iPad · Watch.</p>
-          <div class="meta">자세히 보기 →</div>
+          <span class="meta">자세히 보기</span>
         </div>
         <div class="thumb orbit">
           <img src="screens/orbit/01-home.jpg" alt="" loading="eager" decoding="async">
@@ -268,7 +299,7 @@
           <div class="label">운영 중 · Web</div>
           <h2>디아블로 백서</h2>
           <p>종결 빌드, 한곳에.</p>
-          <div class="meta">자세히 보기 →</div>
+          <span class="meta">자세히 보기</span>
         </div>
         <div class="thumb diablo">
           <img class="wide-shot" src="screens/diablo/01-home.jpg" alt="" loading="eager" decoding="async">
@@ -280,7 +311,7 @@
           <div class="label">운영 중 · Web</div>
           <h2>마켓 팩터</h2>
           <p>등락보다, 원인.</p>
-          <div class="meta">자세히 보기 →</div>
+          <span class="meta">자세히 보기</span>
         </div>
         <div class="thumb market">
           <img class="wide-shot" src="screens/market/01-home.jpg" alt="" loading="eager" decoding="async">
@@ -292,7 +323,7 @@
           <div class="label">운영 중 · Mac</div>
           <h2>배터리 상태 체크</h2>
           <p>iPhone · iPad 배터리, 바로.</p>
-          <div class="meta">자세히 보기 →</div>
+          <span class="meta">자세히 보기</span>
         </div>
         <div class="thumb battery">
           <img class="wide-shot" src="screens/battery/02-result.jpg?v=3" alt="" loading="eager" decoding="async">
@@ -304,7 +335,7 @@
           <div class="label">중단됨</div>
           <h2>FinTrack</h2>
           <p>개인 재무 기록. 접음.</p>
-          <div class="meta">기록만 남김</div>
+          <span class="meta">기록만 남김</span>
         </div>
         <div class="thumb dead">
           <div class="panel">
