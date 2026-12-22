@@ -257,6 +257,9 @@
       margin-top: 18px;
     }
     .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 0.8rem;
       font-weight: 600;
       color: var(--text);
@@ -264,6 +267,11 @@
       border: 1px solid rgba(0,0,0,0.06);
       border-radius: 999px;
       padding: 7px 11px;
+    }
+    .chip svg {
+      width: 14px;
+      height: 14px;
+      flex: 0 0 auto;
     }
     .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
     .store-row {
@@ -536,9 +544,18 @@
       padding: 20px 20px 18px;
     }
     .feature h3 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       margin: 0 0 8px;
       font-size: 1.05rem;
       letter-spacing: -0.02em;
+    }
+    .feature h3 svg {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
+      color: var(--accent);
     }
     .feature p {
       margin: 0;
@@ -616,9 +633,9 @@
           <h2>오늘,<br>무슨 책?</h2>
           <p>열면 바로 읽기 시작.</p>
           <div class="chips">
-            <span class="chip">스캔</span>
-            <span class="chip">독후감</span>
-            <span class="chip">책장</span>
+            <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 7V5h3V3h2v2h6V3h2v2h3v2h-2v10h2v2h-3v2h-2v-2H9v2H7v-2H4v-2h2V7H4zm4 0v10h8V7H8z"/></svg>스캔</span>
+            <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3h9l5 5v13H6V3zm8 1.5V9h4.5L14 4.5zM8 12h8v1.6H8V12zm0 3.2h8V17H8v-1.8z"/></svg>독후감</span>
+            <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 4h5.2c.9 0 1.7.4 2.3 1 .6-.6 1.4-1 2.3-1H20v15h-5.2c-.7 0-1.3.2-1.8.6-.5-.4-1.1-.6-1.8-.6H5V4zm2 2v11h3.2c.5 0 1 .1 1.4.4V6.4C11.2 6.1 10.7 6 10.2 6H7zm11 0h-3.2c-.5 0-1 .1-1.4.4v11c.4-.3.9-.4 1.4-.4H18V6z"/></svg>책장</span>
           </div>
         </div>
       </section>
@@ -629,8 +646,8 @@
           <h2>읽은 책이<br>남는다.</h2>
           <p>꽂아 두면 끝이 아니라, 쌓인 흔적.</p>
           <div class="chips">
-            <span class="chip">읽는 중</span>
-            <span class="chip">다 읽음</span>
+            <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4h10a2 2 0 0 1 2 2v13.2l-7-3.2-7 3.2V6a2 2 0 0 1 2-2zm0 2v9.6l5-2.3 5 2.3V6H7z"/></svg>읽는 중</span>
+            <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9.2 16.6 4.8 12.2l1.4-1.4 3 3 8-8 1.4 1.4-9.4 9.4z"/></svg>다 읽음</span>
           </div>
         </div>
       </section>
@@ -641,9 +658,9 @@
           <h2>다 읽으면<br>이야기가 된다.</h2>
           <p>언제 끝냈는지, 어땠는지.</p>
           <div class="chips">
-            <span class="chip">완료일</span>
-            <span class="chip">별점</span>
-            <span class="chip">한마디</span>
+            <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 3h2v2h6V3h2v2h3v16H4V5h3V3zm11 6H6v10h12V9zM8 12h3v3H8v-3z"/></svg>완료일</span>
+            <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 3.4 2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.8 7.2 18.3l.9-5.4L4.2 9.1l5.4-.8L12 3.4z"/></svg>별점</span>
+            <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 5h14v10H8.8L5 18.2V5zm2 2v7.4L8.2 13H17V7H7z"/></svg>한마디</span>
           </div>
         </div>
       </section>
@@ -654,9 +671,9 @@
           <h2>읽은 만큼<br>자랑해도 된다.</h2>
           <p>첫 권부터, 차곡차곡.</p>
           <div class="chips">
-            <span class="chip">첫 독서</span>
-            <span class="chip">연속</span>
-            <span class="chip">목표</span>
+            <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2 14.2 8l5.3.6-4 3.6 1.1 5.2L12 14.8 7.4 17.4l1.1-5.2-4-3.6L9.8 8 12 3.2z"/></svg>첫 독서</span>
+            <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3c2.2 3.2 5 5.2 5 8.4A5 5 0 0 1 7 11.4C7 8.2 9.8 6.2 12 3zm0 14.8c-2.4 0-4.2-1.5-4.2-3.4 0-.4.3-.7.7-.5 1 .6 2.2.9 3.5.9s2.5-.3 3.5-.9c.4-.2.7.1.7.5 0 1.9-1.8 3.4-4.2 3.4z"/></svg>연속</span>
+            <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 4a8 8 0 1 1 0 16 8 8 0 0 1 0-16zm0 2.2A5.8 5.8 0 1 0 12 17.8 5.8 5.8 0 0 0 12 6.2zm0 2.4A3.4 3.4 0 1 1 12 15.4 3.4 3.4 0 0 1 12 8.6z"/></svg>목표</span>
           </div>
         </div>
       </section>
@@ -667,8 +684,8 @@
           <h2>읽을수록<br>친구가 생긴다.</h2>
           <p>다 읽으면 포인트. 그걸로 키우는 알 친구.</p>
           <div class="chips">
-            <span class="chip">포인트</span>
-            <span class="chip">알 친구</span>
+            <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zm0 2.2A6.8 6.8 0 1 0 12 18.8 6.8 6.8 0 0 0 12 5.2zm-.2 2.3h1.6v1.3h1.5v1.5h-1.5v3.2h-1.6v-3.2H10.3V8.8h1.5V7.5z"/></svg>포인트</span>
+            <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 4.2c3.4 0 6 3.4 6 7.4 0 3.2-1.8 5.8-4.2 6.7V20h-3.6v-1.7C7.8 17.4 6 14.8 6 11.6c0-4 2.6-7.4 6-7.4zm0 2.2c-2.1 0-3.8 2.3-3.8 5.2 0 2.2 1.2 4.1 2.8 4.8V15h2v1.4c1.6-.7 2.8-2.6 2.8-4.8 0-2.9-1.7-5.2-3.8-5.2z"/></svg>알 친구</span>
           </div>
         </div>
       </section>
@@ -679,8 +696,8 @@
           <h2>숫자로 보는<br>성장.</h2>
           <p>권수, 쪽수, 연속 독서.</p>
           <div class="chips">
-            <span class="chip">이번 주</span>
-            <span class="chip">연속</span>
+            <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 19V9h3v10H5zm5.5 0V5h3v14h-3zM16 19v-6h3v6h-3z"/></svg>이번 주</span>
+            <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3c2.2 3.2 5 5.2 5 8.4A5 5 0 0 1 7 11.4C7 8.2 9.8 6.2 12 3zm0 14.8c-2.4 0-4.2-1.5-4.2-3.4 0-.4.3-.7.7-.5 1 .6 2.2.9 3.5.9s2.5-.3 3.5-.9c.4-.2.7.1.7.5 0 1.9-1.8 3.4-4.2 3.4z"/></svg>연속</span>
           </div>
         </div>
       </section>
@@ -699,8 +716,8 @@
           <h2>아이 둘,<br>한눈에.</h2>
           <p>누가 뭘 읽는지 부모가 본다.</p>
           <div class="chips">
-            <span class="chip">가족 포인트</span>
-            <span class="chip">아이별</span>
+            <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8.2 11.2A2.7 2.7 0 1 1 8.2 5.8a2.7 2.7 0 0 1 0 5.4zm7.6 0a2.7 2.7 0 1 1 0-5.4 2.7 2.7 0 0 1 0 5.4zM4 18.2c0-2.3 1.9-3.8 4.2-3.8s4.2 1.5 4.2 3.8V19H4v-.8zm8.8 0c0-1.2.5-2.2 1.3-2.9.7-.5 1.6-.9 2.7-.9 2.3 0 4.2 1.5 4.2 3.8V19h-8.2v-.8z"/></svg>가족 포인트</span>
+            <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 12.2A3.2 3.2 0 1 1 12 5.8a3.2 3.2 0 0 1 0 6.4zM6.2 19c0-2.6 2.6-4.2 5.8-4.2s5.8 1.6 5.8 4.2V20H6.2v-1z"/></svg>아이별</span>
           </div>
         </div>
       </section>
@@ -739,27 +756,27 @@
     <p class="lead">목록이 아니라 통장처럼. 읽은 기록이 가족 안에 남습니다.</p>
     <div class="feature-grid">
       <article class="feature">
-        <h3>바코드로 책장 채우기</h3>
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 7V5h3V3h2v2h6V3h2v2h3v2h-2v10h2v2h-3v2h-2v-2H9v2H7v-2H4v-2h2V7H4zm4 0v10h8V7H8z"/></svg>바코드로 책장 채우기</h3>
         <p>책 뒤 바코드를 찍으면 제목, 지은이, 표지가 들어옵니다. 바코드가 없으면 제목으로 찾거나 직접 넣을 수 있습니다.</p>
       </article>
       <article class="feature">
-        <h3>읽을수록 자라는 새</h3>
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 4.2c3.4 0 6 3.4 6 7.4 0 3.2-1.8 5.8-4.2 6.7V20h-3.6v-1.7C7.8 17.4 6 14.8 6 11.6c0-4 2.6-7.4 6-7.4zm0 2.2c-2.1 0-3.8 2.3-3.8 5.2 0 2.2 1.2 4.1 2.8 4.8V15h2v1.4c1.6-.7 2.8-2.6 2.8-4.8 0-2.9-1.7-5.2-3.8-5.2z"/></svg>읽을수록 자라는 새</h3>
         <p>한 권을 마치면 경험치와 포인트가 쌓이고, 알에서 나온 새가 조금씩 자랍니다.</p>
       </article>
       <article class="feature">
-        <h3>짧게 남기는 기록</h3>
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 5h14v10H8.8L5 18.2V5zm2 2v7.4L8.2 13H17V7H7z"/></svg>짧게 남기는 기록</h3>
         <p>별점, 한마디, 그림이나 사진을 남깁니다. 긴 독후감이 아니어도 됩니다.</p>
       </article>
       <article class="feature">
-        <h3>배지와 연속 읽기</h3>
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2 14.2 8l5.3.6-4 3.6 1.1 5.2L12 14.8 7.4 17.4l1.1-5.2-4-3.6L9.8 8 12 3.2z"/></svg>배지와 연속 읽기</h3>
         <p>매일 읽으면 연속 기록이 쌓이고, 배지 50가지를 모을 수 있습니다.</p>
       </article>
       <article class="feature">
-        <h3>부모 화면</h3>
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8.2 11.2A2.7 2.7 0 1 1 8.2 5.8a2.7 2.7 0 0 1 0 5.4zm7.6 0a2.7 2.7 0 1 1 0-5.4 2.7 2.7 0 0 1 0 5.4zM4 18.2c0-2.3 1.9-3.8 4.2-3.8s4.2 1.5 4.2 3.8V19H4v-.8zm8.8 0c0-1.2.5-2.2 1.3-2.9.7-.5 1.6-.9 2.7-.9 2.3 0 4.2 1.5 4.2 3.8V19h-8.2v-.8z"/></svg>부모 화면</h3>
         <p>아이별 읽은 책, 통계, 독후감을 보고 포인트를 보낼 수 있습니다. 보호자 화면은 PIN으로 잠급니다. 엄마·아빠가 함께 쓰고, 아이 기기는 가족 코드로 연결합니다.</p>
       </article>
       <article class="feature">
-        <h3>가족 안에서만</h3>
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2 19 6.4v5.3c0 4.3-2.9 7.4-7 8.6-4.1-1.2-7-4.3-7-8.6V6.4L12 3.2zm0 2.3L7.2 7.6v4.1c0 3.1 2 5.5 4.8 6.5 2.8-1 4.8-3.4 4.8-6.5V7.6L12 5.5z"/></svg>가족 안에서만</h3>
         <p>아이 기록과 사진은 같은 가족만 봅니다. 탈퇴하면 기록과 사진을 지웁니다.</p>
       </article>
     </div>
