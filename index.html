@@ -11,6 +11,10 @@
   <meta property="og:description" content="필요한 것을 직접 만들어보고 기록하는 작은 실험실.">
   <meta property="og:url" content="https://1125labs.com/">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="https://1125labs.com/og.png">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="icon" href="./favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <title>1125 Labs — 프로젝트 허브</title>
   <style>
     :root {
@@ -42,7 +46,22 @@
       backdrop-filter: saturate(180%) blur(16px);
       border-bottom: 1px solid rgba(0,0,0,0.06);
     }
-    .brand { font-weight: 600; font-size: 0.9rem; text-decoration: none; color: var(--text); }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand img { display: block; height: 34px; width: auto; }
+    .hero-logo {
+      display: block;
+      width: 88px;
+      height: auto;
+      margin: 0 auto 18px;
+    }
     .topbar a.nav { color: var(--muted); text-decoration: none; font-size: 0.84rem; margin-left: 16px; }
     .wrap { max-width: 1040px; margin: 0 auto; padding: 56px 24px 100px; }
     .hero { text-align: center; margin-bottom: 40px; }
@@ -255,7 +274,10 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="./index.html">1125 Labs</a>
+    <a class="brand" href="./index.html" aria-label="1125 Labs">
+      <img src="./logo.png" alt="">
+      <span>Labs</span>
+    </a>
     <nav>
       <a class="nav" href="./about.html">About</a>
     </nav>
@@ -263,6 +285,7 @@
 
   <main class="wrap">
     <section class="hero">
+      <img class="hero-logo" src="./logo.png" alt="1125 Labs">
       <h1>필요한 걸 만들고,<br>기록한다.</h1>
       <p>직접 만든 것들을 모아 두었습니다. 눌러 보면 이야기가 이어집니다.</p>
     </section>

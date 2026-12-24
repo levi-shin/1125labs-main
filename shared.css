@@ -32,7 +32,21 @@ body {
 }
 .topbar nav { display: flex; gap: 18px; align-items: center; }
 .topbar a { color: var(--muted); text-decoration: none; font-size: 0.84rem; }
-.brand { font-size: 0.84rem; font-weight: 600; color: var(--text); text-decoration: none; }
+.topbar .brand { color: var(--text); }
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+}
+.brand img {
+  display: block;
+  height: 34px;
+  width: auto;
+}
 .pill {
   display: inline-flex;
   align-items: center;

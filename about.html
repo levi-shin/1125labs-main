@@ -6,6 +6,9 @@
   <meta name="description" content="1125 Labs 소개 — 필요한 것을 직접 만들어 기록하는 개인 프로젝트 허브">
   <meta name="google-adsense-account" content="ca-pub-8514352833859910">
   <link rel="canonical" href="https://1125labs.com/about.html">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="icon" href="./favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <title>About · 1125 Labs</title>
   <link rel="stylesheet" href="./shared.css">
   <style>
@@ -33,11 +36,10 @@
       max-width: 720px;
     }
     .about-hero .brand-mark {
+      display: block;
+      width: 72px;
+      height: auto;
       margin: 0 0 18px;
-      font-size: clamp(1.05rem, 2vw, 1.2rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: var(--text);
     }
     .about-hero h1 {
       margin: 0;
@@ -220,7 +222,10 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="./index.html">1125 Labs</a>
+    <a class="brand" href="./index.html" aria-label="1125 Labs">
+      <img src="./logo.png" alt="">
+      <span>Labs</span>
+    </a>
     <nav>
       <a href="./index.html">Projects</a>
     </nav>
@@ -230,7 +235,7 @@
     <a class="back" href="./index.html">← Projects</a>
 
     <section class="about-hero">
-      <p class="brand-mark">1125 Labs</p>
+      <img class="brand-mark" src="./logo.png" alt="1125 Labs">
       <h1>필요한 걸 만들고,<br>기록한다.</h1>
       <p class="lead">
         회사도, 팀도 아닙니다. 직접 쓰고 싶은 도구를 만들고,
